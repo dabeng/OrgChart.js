@@ -1,134 +1,192 @@
-var gulp = require('gulp'),
-  eslint = require('gulp-eslint'),
-  babel = require('gulp-babel'),
-  uglify = require('gulp-uglify'),
-  rename = require("gulp-rename"),
-  csslint = require('gulp-csslint'),
-  browserSync = require('browser-sync').create(),
-  gutil = require('gulp-util'),
-  webpack = require('webpack'),
-  cleanCSS = require('gulp-clean-css'),
-  sourcemaps = require('gulp-sourcemaps'),
-  path = require('path'),
-  del = require('del'),
-  merge = require('merge-stream'),
-  plumber = require('gulp-plumber');
+const gulp = require('gulp');
+const { spawn } = require('node:child_process');
+const browserSync = require('browser-sync').create();
+const uglify = require('gulp-uglify');
+const rename = require("gulp-rename");
+const eslint = require('gulp-eslint');
+const merge = require('ordered-read-streams');
+const cleanCSS = require('gulp-clean-css');
+const sourcemaps = require('gulp-sourcemaps');
+const cypress = require('cypress');
+const jest = require('gulp-jest').default;
+const deletePaths = (patterns) => import('del').then(({ deleteAsync }) => deleteAsync(patterns));
+const runMocha = (files) => new Promise(function (resolve, reject) {
+  const mochaProcess = spawn(process.execPath, [
+    require.resolve('mocha/bin/mocha.js'),
+    '--reporter', 'spec'
+  ].concat(files), { stdio: 'inherit' });
 
-gulp.task('cleanCSS', function() {
-  return del(['build/css']);
+  mochaProcess.once('error', reject);
+  mochaProcess.once('exit', function (exitCode) {
+    if (exitCode === 0) {
+      resolve();
+    } else {
+      reject(new Error('Tests failed with exit code ' + exitCode));
+    }
+  });
 });
-gulp.task('cleanJS', function() {
-  return del(['build/js']);
+const paths = {
+  src: 'src',
+  srcFiles: 'src/**/*',
+  srcHTML: 'src/**/*.html',
+  srcCSS: 'src/css/*.css',
+  srcJS: 'src/js/*.js',
+  demo: 'demo',
+  demoFiles: 'demo/**/*',
+  demoHTML: 'demo/**/*.html',
+  demoCSSFolder: 'demo/css',
+  demoCSS: 'demo/**/*.css',
+  demoJSFolder: 'demo/js',
+  demoJS: 'demo/**/*.js',
+  dist: 'dist',
+  distIndex: 'dist/index.html',
+  distCSS: 'dist/**/*.css',
+  distCSSFolder: 'dist/css',
+  distJS: 'dist/**/*.js',
+  distJSFolder: 'dist/js'
+};
+
+gulp.task('unit-tests', function () {
+  return runMocha(['test/unit/*.js']);
 });
 
-gulp.task('csslint', function() {
-  gulp.src('src/*.css')
-    .pipe(csslint({
-      'adjoining-classes': false,
-      'box-sizing': false,
-      'box-model': false,
-      'fallback-colors': false,
-      'order-alphabetical': false
-    }))
-    .pipe(csslint.formatter());
+gulp.task('integration-tests', gulp.series('unit-tests', function () {
+  return runMocha(['test/integration/*.js']);
+}));
+
+gulp.task('compatibility-tests', function () {
+  return runMocha(['test/compatibility/*.tests.js']);
 });
 
-gulp.task('css', ['csslint', 'cleanCSS'], function() {
-  return gulp.src('src/*.css')
-    .pipe(sourcemaps.init())
-    .pipe(cleanCSS())
-    .pipe(rename('orgchart.min.css'))
-    .pipe(sourcemaps.write())
-    .pipe(gulp.dest('build/css'))
-    .pipe(gulp.dest('demo/css'));
+gulp.task('addAssets', gulp.series('integration-tests', function () {
+  const jsFiles = gulp.src([
+      paths.srcJS,
+      'node_modules/html2canvas/dist/html2canvas.min.js',
+      'node_modules/jspdf/dist/jspdf.umd.min.js'
+    ])
+    .pipe(gulp.dest(paths.demoJSFolder));
+
+  const cssFiles = gulp.src(paths.srcCSS)
+    .pipe(gulp.dest(paths.demoCSSFolder));
+
+  return merge(jsFiles, cssFiles);
+}));
+
+gulp.task('visual-regression', function () {
+  return gulp.src('test').pipe(jest({
+    "testMatch": ['**/test/visual-regression/**/test.js']
+  }));
+});
+
+gulp.task('e2e-tests', gulp.series('addAssets', function () {
+  return cypress.run({
+    spec: 'test/cypress/e2e/**/*.cy.js',
+    browser: process.env.CYPRESS_BROWSER || 'chrome',
+    config: { trashAssetsBeforeRuns: false }
+  }).then(function (results) {
+    if (results.status === 'failed' || results.totalFailed > 0) {
+      throw new Error(results.message || 'E2E tests failed: ' + results.totalFailed);
+    }
+  });
+}));
+
+gulp.task('collapse-e2e-tests', gulp.series('addAssets', function () {
+  return cypress.run({
+    spec: 'test/cypress/e2e/demo-collapse.cy.js',
+    browser: process.env.CYPRESS_BROWSER || 'chrome',
+    reporter: 'dot',
+    config: { trashAssetsBeforeRuns: false }
+  }).then(function (results) {
+    if (results.status === 'failed' || results.totalFailed > 0) {
+      throw new Error(results.message || 'Collapse e2e tests failed: ' + results.totalFailed);
+    }
+  });
+}));
+
+gulp.task('family-tree-e2e-tests', gulp.series('addAssets', function () {
+  return cypress.run({
+    spec: 'test/cypress/e2e/family-tree.cy.js',
+    reporter: 'dot',
+    config: { trashAssetsBeforeRuns: false }
+  }).then(function (results) {
+    if (results.status === 'failed' || results.totalFailed > 0) {
+      throw new Error(results.message || 'Family tree e2e tests failed: ' + results.totalFailed);
+    }
+  });
+}));
+
+gulp.task('test', gulp.series('compatibility-tests', 'e2e-tests'));
+
+gulp.task('cleanupJS', function() {
+  return deletePaths([paths.distJSFolder + '/**']);
 });
 
 gulp.task('eslint', function () {
-  return gulp.src(['src/*.js'])
-    .pipe(eslint('.eslintrc.json'))
+  return gulp.src(paths.srcJS)
     .pipe(eslint.format())
     .pipe(eslint.failOnError());
 });
 
-gulp.task('js', ['eslint', 'cleanJS'], function () {
-  return gulp.src(['src/*.js'])
+gulp.task('js', gulp.series('cleanupJS', 'eslint', 'test', function () {
+  return gulp.src(paths.srcJS)
+    .pipe(gulp.dest(paths.distJSFolder))
     .pipe(sourcemaps.init())
-    .pipe(babel(
-      {presets: ['es2015']}
-    ))
     .pipe(uglify())
     .pipe(rename('orgchart.min.js'))
-    .pipe(sourcemaps.write())
-    .pipe(gulp.dest('build/js'))
-    .pipe(gulp.dest('demo/js'));
+    .pipe(sourcemaps.write('./'))
+    .pipe(gulp.dest(paths.distJSFolder));
+}));
+
+gulp.task('cleanupCSS', function() {
+  return deletePaths([paths.distCSSFolder + '/**']);
 });
 
-gulp.task('watch', function () {
-  gulp.watch('src/*.js', ['js']);
-  gulp.watch('src/*.css', ['css']);
-});
-
-gulp.task('copyVendorAssets', function() {
-  var fontawesomeCSS = gulp.src('node_modules/font-awesome/css/font-awesome.min.css')
-    .pipe(gulp.dest('demo/css/vendor'));
-
-  var fontawesomeFonts = gulp.src('node_modules/font-awesome/fonts/*')
-    .pipe(gulp.dest('demo/css/fonts'));
-
-  var html2canvas = gulp.src('node_modules/html2canvas/dist/html2canvas.min.js')
-    .pipe(gulp.dest('demo/js/vendor'));
-
-  return merge(fontawesomeCSS, fontawesomeFonts, html2canvas);
-});
-
-gulp.task('build', ['css', 'js', 'watch']);
-
-gulp.task('webpack', ['build'], function () {
-  webpack(require('./webpack.config.js'), function(err, stats) {
-    if (err) {
-      throw new gutil.PluginError('webpack', err);
+gulp.task('csslint', async function() {
+  const { default: stylelint } = await import('stylelint');
+  const result = await stylelint.lint({
+    files: paths.srcCSS,
+    formatter: 'string',
+    config: {
+      rules: {
+        'at-rule-no-unknown': true,
+        'block-no-empty': true,
+        'color-no-invalid-hex': true,
+        'property-no-unknown': true,
+        'selector-pseudo-class-no-unknown': true,
+        'selector-pseudo-element-no-unknown': true,
+        'unit-no-unknown': true
+      }
     }
-    gutil.log('[webpack]', stats.toString());
   });
+  if (result.report) {
+    process.stdout.write(result.report);
+  }
+  if (result.errored) {
+    throw new Error('CSS lint failed');
+  }
 });
 
-gulp.task('serve', ['copyVendorAssets', 'webpack'], function () {
+gulp.task('css', gulp.series('cleanupCSS', 'csslint', function () {
+  return gulp.src(paths.srcCSS)
+    .pipe(gulp.dest(paths.distCSSFolder))
+    .pipe(cleanCSS())
+    .pipe(rename('orgchart.min.css'))
+    .pipe(gulp.dest(paths.distCSSFolder));
+}));
+
+gulp.task('build', gulp.series('js', 'css'));
+
+gulp.task('reload', function (done) {
+  browserSync.reload();
+  done();
+});
+
+gulp.task('serve', gulp.series('build', function () {
   browserSync.init({
-    files: ['src/*.css', 'demo/**/*.html', 'demo/**/*.css', '!demo/css/vendor/*.css'],
-    server: 'demo',
-    socket: {
-      domain: 'localhost:3000'
+    server: {
+      baseDir: paths.demo
     }
   });
-
-  gulp.watch('src/*.js', ['webpack']);
-
-  gulp.watch('demo/js/*').on('change', browserSync.reload);
-
-  gulp.watch(['demo/**/*.js', '!demo/js/*', '!demo/js/vendor/*', '!demo/**/bundle*.js']).on('change', function(file) {
-    webpack({
-      entry: file.path,
-      output: {
-        path: path.dirname(file.path),
-        filename: 'bundle.js'
-      },
-      devtool: 'source-map',
-      module: {
-        loaders: [
-          {
-            loader: 'babel',
-            query: {
-              presets: ['es2015']
-            }
-          }
-        ]
-      }
-    }, function(err, stats) {
-      if (err) {
-        throw new gutil.PluginError('webpack', err);
-      }
-      browserSync.reload();
-    });
-  });
-
-});
+  gulp.watch(paths.srcFiles, gulp.series('build'));
+  gulp.watch(paths.demoFiles, gulp.series('reload'));
+}));

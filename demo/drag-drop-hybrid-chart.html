@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>OrgChart Hybrid Drag and Drop Demo</title>
+  <link rel="icon" href="img/logo.png">
+  <link rel="stylesheet" href="css/orgchart.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style type="text/css">
+    #chart-container { height: 600px; }
+    .orgchart { background: #fff; }
+  </style>
+</head>
+<body>
+  <section class="demo-notes">
+    <h1>Hybrid Drag and Drop Demo</h1>
+    <p>This demo applies drag and drop to a hybrid chart that mixes horizontal and vertical descendant branches.</p>
+  </section>
+  <div id="chart-container"></div>
+  <script type="text/javascript" src="js/orgchart.js"></script>
+  <script type="text/javascript">
+    document.addEventListener('DOMContentLoaded', () => {
+
+      const datasource = {
+      'id': '1',
+      'name': 'Lao Lao',
+      'title': 'general manager',
+      'children': [
+        { 'id': '2', 'name': 'Bo Miao', 'title': 'department manager' },
+        { 'id': '3', 'name': 'Su Miao', 'title': 'department manager',
+          'children': [
+            { 'id': '4', 'name': 'Tie Hua', 'title': 'senior engineer' },
+            { 'id': '5', 'name': 'Hei Hei', 'title': 'senior engineer',
+              'children': [
+                { 'id': '6', 'name': 'Pang Pang', 'title': 'engineer' },
+                { 'id': '7', 'name': 'Dan Dan', 'title': 'UE engineer' ,
+                'children': [
+                  { 'id': '8', 'name': 'Er Dan', 'title': 'engineer' },
+                  { 'id': '9', 'name': 'San Dan', 'title': 'engineer',
+                    'children': [
+                      { 'id': '10', 'name': 'Si Dan', 'title': 'intern' },
+                      { 'id': '11', 'name': 'Wu Dan', 'title': 'intern' }
+                    ]
+                  }
+                ]}
+              ]
+            }
+          ]
+        },
+        { 'id': '12', 'name': 'Hong Miao', 'title': 'department manager' },
+        { 'id': '13', 'name': 'Chun Miao', 'title': 'department manager',
+          'children': [
+            { 'id': '14', 'name': 'Bing Qin', 'title': 'senior engineer' },
+            { 'id': '15', 'name': 'Yue Yue', 'title': 'senior engineer',
+              'children': [
+                { 'id': '16', 'name': 'Er Yue', 'title': 'engineer' },
+                { 'id': '17', 'name': 'San Yue', 'title': 'UE engineer' }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+
+    const oc = new OrgChart({
+      chartContainer: '#chart-container',
+      'data' : datasource,
+      'nodeContent': 'title',
+      'draggable': true,
+      'verticalLevel': 3
+    });
+
+    oc.chart.addEventListener('nodedrop.orgchart', (event) => {
+      const extraParams = event.detail;
+      console.log('draggedNode:' + extraParams.draggedNode.querySelector('.title').textContent
+        + ', dragZone:' + extraParams.dragZone.querySelector('.title').textContent
+        + ', dropZone:' + extraParams.dropZone.querySelector('.title').textContent);
+    });
+
+  });
+  </script>
+  </body>
+</html>

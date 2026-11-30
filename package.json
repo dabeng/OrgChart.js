@@ -1,48 +1,85 @@
 {
-  "name": "OrgChart.js",
-  "version": "0.0.3",
-  "description": "organization chart plugin based on ES6",
-  "main": "lib/orgchart.js",
-  "scripts": {},
-  "devDependencies": {
-    "babel-core": "^6.18.2",
-    "babel-loader": "^6.2.8",
-    "babel-preset-es2015": "^6.18.0",
-    "browser-sync": "^2.18.2",
-    "del": "^2.2.2",
-    "gulp": "^3.9.1",
-    "gulp-babel": "^6.1.2",
-    "gulp-clean-css": "~3.0.4",
-    "gulp-csslint": "^1.0.0",
-    "gulp-eslint": "^3.0.1",
-    "gulp-plumber": "^1.1.0",
-    "gulp-rename": "^1.2.2",
-    "gulp-sourcemaps": "^1.9.1",
-    "gulp-uglify": "^2.0.0",
-    "gulp-util": "^3.0.7",
-    "merge-stream": "^1.0.1",
-    "run-sequence": "^1.2.2",
-    "webpack": "^1.14.0"
+  "name": "orgchart.js",
+  "version": "2.0.0",
+  "description": "Simple and direct organization chart(tree-like hierarchy) library based on pure DOM.",
+  "main": "./dist/js/orgchart.min.js",
+  "module": "./index.mjs",
+  "exports": {
+    ".": {
+      "import": "./index.mjs",
+      "require": "./dist/js/orgchart.min.js",
+      "default": "./dist/js/orgchart.min.js"
+    },
+    "./*": "./*"
   },
-  "dependencies": {
-    "font-awesome": "^4.7.0",
-    "html2canvas": "^0.5.0-beta4",
-    "mockjs": "^1.0.0"
+  "style": [
+    "./dist/css/orgchart.min.css"
+  ],
+  "scripts": {
+    "test": "gulp test",
+    "unit-tests": "gulp unit-tests",
+    "integration-tests": "gulp integration-tests",
+    "compatibility-tests": "mocha test/compatibility/*.tests.js",
+    "e2e-tests": "gulp e2e-tests",
+    "e2e-tests:collapse": "gulp collapse-e2e-tests",
+    "e2e-tests:family-tree": "gulp family-tree-e2e-tests",
+    "addAssets": "gulp addAssets",
+    "build": "gulp build",
+    "postbuild": "node --test test/package/entry.test.mjs",
+    "start": "gulp serve",
+    "cypress:open": "cypress open"
+  },
+  "jest": {
+    "preset": "jest-puppeteer"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/dabeng/OrgChart.js.git"
+    "url": "git+https://github.com/dabeng/OrgChart.js.git"
   },
   "keywords": [
-    "es6",
-    "ES2015",
-    "organization chart",
-    "tree-like"
+    "dom",
+    "organization",
+    "chart",
+    "orgchart",
+    "tree",
+    "tree-like",
+    "tree-view"
   ],
-  "author": "dabeng",
+  "author": "dabeng <xinguan413@163.com>",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/dabeng/OrgChart.js/issues"
   },
-  "homepage": "https://github.com/dabeng/OrgChart.js"
+  "homepage": "https://github.com/dabeng/OrgChart.js#readme",
+  "dependencies": {
+    "html2canvas": "^1.4.1",
+    "jspdf": "^4.2.1"
+  },
+  "devDependencies": {
+    "browser-sync": "^3.0.4",
+    "chai": "^6.3.0",
+    "cypress": "^16.2.0",
+    "del": "^9.0.1",
+    "gulp": "^5.0.1",
+    "gulp-clean-css": "^4.3.0",
+    "gulp-eslint": "^6.0.0",
+    "gulp-inject": "^5.0.5",
+    "gulp-jest": "^4.0.4",
+    "gulp-mocha": "^10.0.1",
+    "gulp-rename": "^2.1.0",
+    "gulp-sourcemaps": "^3.0.0",
+    "gulp-uglify": "^3.0.2",
+    "jest": "^30.5.2",
+    "jest-cli": "^30.5.2",
+    "jest-image-snapshot": "^6.5.2",
+    "jest-puppeteer": "^11.0.0",
+    "jsdom": "^30.1.2",
+    "jsdom-global": "^3.0.2",
+    "mocha": "^12.0.3",
+    "ordered-read-streams": "^2.0.0",
+    "puppeteer": "^25.14.0",
+    "sinon": "^22.1.0",
+    "sinon-chai": "^4.0.1",
+    "stylelint": "^17.16.0"
+  }
 }

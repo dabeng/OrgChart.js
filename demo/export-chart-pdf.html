@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>OrgChart Export PDF Demo</title>
+  <link rel="icon" href="img/logo.png">
+  <link rel="stylesheet" href="css/orgchart.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <section class="demo-notes">
+    <h1>Export PDF Demo</h1>
+    <p>This demo enables the export button and routes the chart export flow to PDF output.</p>
+  </section>
+  <div id="chart-container"></div>
+  <!-- the following reference is specific for IE -->
+  <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/es6-promise/4.1.1/es6-promise.auto.min.js"></script>
+  <script type="text/javascript" src="js/html2canvas.min.js"></script>
+  <script type="text/javascript" src="js/jspdf.umd.min.js"></script>
+  <script type="text/javascript" src="js/orgchart.js"></script>
+  <script type="text/javascript">
+    document.addEventListener('DOMContentLoaded', () => {
+
+    const datasource = {
+      'name': 'Lao Lao',
+      'title': 'general manager',
+      'children': [
+        { 'name': 'Bo Miao', 'title': 'department manager' },
+        { 'name': 'Su Miao', 'title': 'department manager',
+          'children': [
+            { 'name': 'Tie Hua', 'title': 'senior engineer' },
+            { 'name': 'Hei Hei', 'title': 'senior engineer',
+              'children': [
+                { 'name': 'Pang Pang', 'title': 'engineer' },
+                { 'name': 'Xiang Xiang', 'title': 'UE engineer' }
+              ]
+            }
+          ]
+        },
+        { 'name': 'Yu Jie', 'title': 'department manager' },
+        { 'name': 'Yu Li', 'title': 'department manager' },
+        { 'name': 'Hong Miao', 'title': 'department manager' },
+        { 'name': 'Yu Wei', 'title': 'department manager' },
+        { 'name': 'Chun Miao', 'title': 'department manager' },
+        { 'name': 'Yu Tie', 'title': 'department manager' }
+      ]
+    };
+
+    const oc = new OrgChart({
+      chartContainer: '#chart-container',
+      'data' : datasource,
+      'visibleLevel': 2,
+      'nodeContent': 'title',
+      'exportButton': true,
+      'exportFileextension': 'pdf',
+      'exportFilename': 'MyOrgChart'
+    });
+
+  });
+  </script>
+  </body>
+</html>

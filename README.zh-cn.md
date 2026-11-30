@@ -1,0 +1,1140 @@
+![OrgChart](http://dabeng.github.io/OrgChart/img/cover.png)
+
+# OrgChart.js
+
+[繁體中文](README.zh-tw.md) | [English](README.md) | [本地示例](demo/index.html)
+
+以 OrgChart 8.0.0（提交 `9a4d91d`）为基准，复用其原生 DOM 实现、样式、选项、方法及英文示例，不需要 TypeScript 或 jQuery。
+# [Web Components版](http://github.com/dabeng/OrgChart-Webcomponents)
+# [Vue.js版](https://github.com/dabeng/vue-orgchart)
+# [Angular版 -- 最节省空间的解决方案](https://github.com/dabeng/ng-orgchart)
+# [React版](https://github.com/dabeng/react-orgchart)
+
+## 写在前面的话
+感谢[wesnolte](https://github.com/wesnolte)的非常棒的作品-- [jOrgChart](https://github.com/wesnolte/jOrgChart)。用嵌套的table来构造树状结构，用td的border来构造节点间的连线，非常有创意。天然地降低了前端程序员在构造树状结构时的工作量和难度，要知道，利用D3.js中的脑图去达到同样效果，开发周期就会长好多。哪怕你对svg，canvas等高级的制图API了然于胸，当你的树状结构图激发出HR大姐的各种天马行空的需求时，你会坦诚的承认svg或canvas这种重型武器拖累了你的快速解决一小戳敌人的能力。相比较而言，用单纯的**HTML5 + CSS3**的解决方案就像是 **“小米 + 步枪”的轻步兵**，天然地降低了你在实现树状结构图的难度，同时给予你更大的定制空间去面对基于这个结构图衍生出的种种琐碎需求。只要你的需求足够多，基于这个树状结构图，打造出一个完备的HR系统，也是可以期待的。实际上，网络上很多OrgChart商业软件就是围绕着一个树状结构核心模型展开的业务逻辑实现。
+
+- 自 5.0 版本起，用户可以构建家谱树。
+- 自 6.0 版本起，OrgChart 组件已回归原生实现，不再依赖 jQuery。
+
+## 功能特性
+- 支持本地和远程的数据源。
+- 用户可以展开/折叠节点或子树，方便地浏览局部的结构图。
+- 上下左右4个方向的布局。
+- 用户可以通过拖放节点或子树的方式来改变组织结构图的形态。
+- 用户可以编辑组织结构图的层次结构并将最终结果保存为JSON对象。
+- 支持将组织结构图导出为png图片或pdf文档。
+- 支持对组织结构图的缩放/平移
+- 用户可以自行定制节点的内部结构，例如插入员工照到节点中。
+- 用户可以采用不同的数据源构建多层级的组织结构图（请参考多层组织结构图和混合布局组织结构图的实例）。
+- 支持移动设备上的多点触控操作。
+
+## 安装
+图表渲染、编辑和节点拖拽均为内置功能，无需额外的树处理库。只有导出图片或 PDF 时才需要加载 `html2canvas`，导出 PDF 还需加载 `jsPDF`。
+
+在相邻的应用目录运行 `npm install ../OrgChart.js`。使用打包工具时：
+
+```js
+import OrgChart from 'orgchart.js';
+import 'orgchart.js/dist/css/orgchart.css';
+
+const chart = new OrgChart(document.querySelector('#chart-container'), {
+  data: { id: 'team', name: 'Team', children: [{ id: 'design', name: 'Design' }] }
+});
+```
+
+不使用打包工具时，用 `<link>` 加载 `dist/css/orgchart.css`，再用浏览器模块导入 `./index.mjs`，或用普通脚本加载 `dist/js/orgchart.js` 并访问 `window.OrgChart`。有 DOM 的 CommonJS 环境可以使用 `require('orgchart.js')`。
+
+在仓库中运行 `npm ci` 安装依赖，`npm run addAssets` 准备示例资源，`npm start` 启动示例。`npm run build` 运行单元、集成、选项兼容性及 Cypress 测试，并从源码生成发行文件。浏览器测试环境见[英文说明](README.md#development)。
+
+## [gihtub pages实例集合](https://dabeng.github.io/OrgChart/)
+## [基于嵌套ul的实例集合](https://codepen.io/collection/nWqvzY)
+## [基于嵌套table的实例集合](https://codepen.io/collection/AWxGVb/) (过时)
+
+### 天马行空的需求
+- [我想在500毫秒内渲染10,000个节点](https://dabeng.github.io/OrgChart/10000-nodes.html)
+
+![10000-nodes](http://dabeng.github.io/OrgChart/img/10000-nodes.png)
+
+- [ul数据源](https://dabeng.github.io/OrgChart/ul-datasource.html)(感谢 [Tobyee的好点子 :blush:](https://github.com/dabeng/OrgChart/issues/1))
+
+- [本地数据源](https://dabeng.github.io/OrgChart/local-datasource.html)
+
+- [带 parent_id 的平面数组数据源](https://dabeng.github.io/OrgChart/flat-datasource.html)
+
+- [我想平移/缩放组织结构图，像在地图应用上那样](https://dabeng.github.io/OrgChart/pan-zoom.html)
+
+- 我想以不同的方向布局组织结构图(感谢 [fvlima 和 badulesia 的好点子 :blush:](https://github.com/dabeng/OrgChart/issues/5))
+
+  从上到下 -- 默认的布局方向
+
+  [从下到上](https://dabeng.github.io/OrgChart/bottom2top.html)
+
+  [从左到右](https://dabeng.github.io/OrgChart/left2right.html)
+
+  [从右到左](https://dabeng.github.io/OrgChart/right2left.html)
+
+- [我想通过点击左右两边的箭头来展开/折叠当前节点的左右两边单侧的兄弟节点](https://dabeng.github.io/OrgChart/toggle-sibs-resp.html)
+
+- [我想通过ajax请求获得远程数据源，然后构造组织结构图](https://dabeng.github.io/OrgChart/ajax-datasource.html)
+
+- [我想按需载入数据源，进而渲染不同的组织结构图](https://dabeng.github.io/OrgChart/ondemand-loading-data.html)
+  
+![ondemand-loading-data](http://dabeng.github.io/OrgChart/img/ondemand-loading-data.gif)
+
+- [我想定制组织结构图中节点内的结构](https://dabeng.github.io/OrgChart/option-createNode.html)
+
+- [我想把组织结构图导出成一个图片](https://dabeng.github.io/OrgChart/export-chart.html)
+
+这里使用了第三方的工具[html2canvas](https://github.com/niklasvh/html2canvas).
+
+**注意:**
+
+(1) 如果你想在IE或Edge导出，请先引入[es6-promise.auto.js](https://github.com/stefanpenner/es6-promise)到项目中.
+
+(2) 如果你的操作系统是Windows，请先检查“缩放设置”，需调整"Change the size of text, apps, and other items" to 100%.(感谢[sayamkrai](https://github.com/sayamkrai)的[研究](https://github.com/dabeng/OrgChart/issues/152))
+
+(3) 此外，如果你想导出成pdf文件, 请先引入[jspdf](https://github.com/MrRio/jsPDF)到项目中，然后设置"exportFileextension"选项为"pdf"。
+
+- [我想把地理信息集成到组织结构图里](https://dabeng.github.io/OrgChart/integrate-map.html)
+
+这里，我们需要求助于[OpenLayers](https://github.com/openlayers/ol3)。
+
+- [我想编辑组织结构图的节点或者某个分支](https://dabeng.github.io/OrgChart/edit-chart.html)
+
+本插件中暴露来若干方法--addParent(), addSiblings(), addChildren(), removeNodes()，可以帮助开发者很方便的实现上述需求。
+
+- [我想通过拖放的方式来改变组织结构图的结构](https://dabeng.github.io/OrgChart/drag-drop.html)
+
+一旦启用了"draggable"选项，我们就可以通过拖放来改变组织结构图的层次结构了。但是注意，这个特性在IE浏览器上不工作。后续地，我们还可以利用dropCriteria选项，来定制更细致的拖放限制准则。默认情况下，插件只提供了一条限制准则--不能直接把父节点放到它的子节点里。
+
+- [我希望这个插件能提供给一个方法，调用它返回给我一个结果，该结果能描述出当前组织结构图的层次结构](https://dabeng.github.io/OrgChart/get-hierarchy.html)
+
+我们有个getHierarchy()方法，专门干这事。
+
+- [我想渲染一个颜色编码的组织结构图](https://dabeng.github.io/OrgChart/color-coded.html)
+
+我们只需要把css的样式与数据源中的id字段或css类字段关联起来就好。
+
+- [我想构造一个混合布局的（水平方向 + 垂直方向）组织结构图](https://dabeng.github.io/OrgChart/vertical-level.html)
+
+这个特性的灵感来源于这两个话题的讨论--[Aligning Children Vertical](https://github.com/dabeng/OrgChart/issues/46), [Hybrid(horizontal + vertical) OrgChart](https://github.com/dabeng/OrgChart/issues/61)。感谢[mfahadi](https://github.com/mfahadi)和[Destructrix](https://github.com/Destructrix)建设性的讨论:blush:尤其感谢[tedliang](https://github.com/tedliang)提供了非常棒的混合布局的解决方案。
+
+与 `compact` 同时配置时，`verticalLevel` 从指定层级开始决定布局方式。方向、层级限制和拖放仍按照真实的父子关系处理。
+
+- [我想在组织结构图初始化时，就默认折叠掉若干节点（不限时这些节点的子节点）](https://dabeng.github.io/OrgChart/default-collapsed.html)
+
+这个好办。在数据源中，给父节点追加`'collapsed': true`，给子节点追加`'className': 'slide-up'`。
+
+- [基于初始的数据源和options实例化组织结构图之后，如果我还想变更某些option或者改动原始的数据源，然后让组织结构图基于这些变更刷新](https://dabeng.github.io/OrgChart/reload-data.html)
+
+我们暴露了init()方法帮你完成上述任务，把新的option传到init()方法里就好了。
+
+- [我想自己定制节点的内部结构，而非只是”名字和职位“的简单构成](https://dabeng.github.io/OrgChart/custom-template.html)
+
+没问题，我们推荐使用ES6的模版字符串。
+
+- [我想将节点安置在特定的层级. 咋做 ?](https://dabeng.github.io/OrgChart/level-offset.html)
+
+![level-offset](http://dabeng.github.io/OrgChart/img/level-offset.png)
+
+你需要的是一个复合的解决方案： **levelOffset data prop** + callback createNode() + CSS custom properties(variables)
+
+- [我想构造一个组织结构图，每个节点宽度都可以不同的](https://dabeng.github.io/OrgChart/nodes-of-different-widths.html)
+
+![nodes-of-different-widths](http://dabeng.github.io/OrgChart/img/nodes-of-different-widths.png)
+
+- [我想在混合布局中实现拖/放功能](https://dabeng.github.io/OrgChart/drag-drop-hybrid-chart.html)
+
+- [我想指定从某一分支开始，其下所有子节点都以垂直样式显示](https://dabeng.github.io/OrgChart/data-prop-hybrid.html)
+
+![data-prop-hybrid](http://dabeng.github.io/OrgChart/img/data-prop-hybrid.png)
+
+**hybrid data property** 就派上用场了. 在数据源的某个节点中提供"hybrid"属性，那么它的所有后代节点都会垂直布局.
+
+- [我想用Font Awesome图标代替内置的图标](https://dabeng.github.io/OrgChart/custom-icons.html)
+
+- [子节点众多的时候，我想以一种压缩起来的展示方式尽可能节省空间](https://dabeng.github.io/OrgChart/data-prop-compact.html)
+
+![data-prop-compact](http://dabeng.github.io/OrgChart/img/data-prop-compact.png)
+
+**compact data property** 就派上用场了. 在数据源的某个节点里提供了"compact"属性，并赋为真值，那么它和它的子节点就会展示为压缩模式。
+
+紧凑布局可以与 `draggable`、`visibleLevel`、方向、平移、缩放和小地图同时使用。`compact: true` 会将所有分支设为紧凑布局，也可以通过回调选择子节点较多的分支。`drag` 是 `draggable` 的别名，同时提供两者时以 `draggable` 为准。紧凑布局中的拖放和节点编辑可能重建图表，操作后应重新查询已渲染的节点元素。
+
+家谱分组数据中的每个成员都使用配置的 `nodeId`，层级与 JSON、UL 数据一样从第 1 层起算。紧凑家谱的子节点按家庭分组排列成网格。拖放和编辑只修改选中成员及其后代，不会误移动整个家庭；家谱修改可能重建节点元素。`getHierarchy()` 会保留家谱分组数组，关联节点查询包含同一图表父级下的全部成员。
+
+- [我想构造族谱，家谱，宗谱的关系图](https://dabeng.github.io/OrgChart/family-tree.html)
+
+![family-tree](http://dabeng.github.io/OrgChart/img/family-tree.png)
+
+我们使用如下的二维数组数据源来构建家谱。“outsider”代表外姓人。
+
+```
+var datascource = [
+  [
+    { 'id': '8', 'name': 'Lao Ye', 'title': 'Grandfather' },
+    { 
+      'id': '1', 'name': 'Lao Lao', 'title': 'Grandmother', 'outsider': true,
+      'children': [
+        [
+          { 'id': '2', 'name': 'Bo miao', 'title': 'Aunt' }
+        ],
+        [
+          { 'id': '3', 'name': 'Su Miao', 'title': 'Mother',
+            'children': [
+              [
+              
+                { 'id': '12', 'name': 'Pang Pang', 'title': 'Wife', 'outsider': true,
+                  'children': [
+                    [{ 'id': '7', 'name': 'Dan Dan', 'title': 'Daughter' }],
+                    [{ 'id': '6', 'name': 'Er Dan', 'title': 'Daughter' }],
+                  ]
+                },
+                { 'id': '5', 'name': 'Hei Hei', 'title': 'Me' },
+              ]
+            ]
+          },
+          { 'id': '9', 'name': 'Tie Hua', 'title': 'Father', 'outsider': true }
+        ],
+        [
+          { 'id': '10', 'name': 'Hong miao', 'title': 'Aunt' }
+        ]
+      ]
+    }
+  ]
+];
+```
+
+- [使用平面记录构建相同的家谱](https://dabeng.github.io/OrgChart/family-tree-with-flat-datasource.html)
+
+此示例在每条平面记录中增加 `family_id` 来标识配偶组，`parent_id` 指向承接该组的父辈成员记录。同组成员使用相同的 `parent_id`，根组设为 `null`。页面在创建 OrgChart 前，将这些记录转换为已有的家谱分组数据源。转换仅在 demo 中实现：`family_id` 不是组件的内置数据属性或选项，仅靠 `parent_id` 无法表达配偶关系。
+
+- [我想往族谱里追加一些自定义的标识](https://dabeng.github.io/OrgChart/familytree-custom-properties.html)
+
+![familytree-custom-properties](http://dabeng.github.io/OrgChart/img/familytree-custom-properties.png)
+
+- [我想通过小地图导航组织结构图](https://dabeng.github.io/OrgChart/minimap.html)
+
+![minimap](http://dabeng.github.io/OrgChart/img/minimap.png)
+
+启用 `minimap` 选项即可显示概览导航器。拖动其中的视口可以移动组织结构图，在小地图上滚动鼠标滚轮可以缩放。
+
+### 本地运行orgchart
+
+- 必须安装node.js v6+，因为我们的单元测试是基于jsdom v11。
+- 必须安装现代浏览器（忽略IE浏览器）。因为orgchart插件几乎所有的行为和特性都是基于HTML5和CSS3环境下开发与测试的。
+- 运行命令 `npm install`来安装必要的依赖。
+- 运行命令`npm test`来跑所有的测试（单元测试，集成测试，端到端测试，以及视觉回归测试）
+- 运行命令`npm run build`来生成生产版本的js,css文件。
+- 运行命令`npm start`来启动本地web server，在这个地址http://localhost:3000 上查看满足不同场景需求的Demo。
+
+### 展开折叠回归测试
+
+运行 `npm run e2e-tests:collapse`，依次执行单元和集成测试、同步示例资源，再验证全部 46 个组织图示例在 1200px 和 390px 下的行为。需要安装 Chrome；可通过 `CYPRESS_BROWSER` 选择其他已安装且受 Cypress 支持的浏览器。无需单独启动服务器。共 95 项测试，也包含在 `npm test` 和 `npm run e2e-tests` 中。浏览器启动失败或断言失败都会使命令失败。
+
+矩阵从示例目录自动发现 HTML 页面，并与首页链接核对，避免新增示例遗漏测试。按每种布局和初始展开状态选择实际存在的父、子、左右兄弟、垂直和紧凑布局控件。两轮切换覆盖鼠标、Enter 和空格操作、快速重复点击、动画中移出再移入、最终可见性、后代隐藏、箭头类名及仅悬停显示控件。真实 CSS 动画在 25% 和 75% 处采样，检查中间透明度、位移和方向，再完成动画并检查清理。现有家谱和深度限制专项测试额外检查连接线几何关系与嵌套分支恢复。
+
+外部头像使用仓库图片，现代测试浏览器不加载过时的 Promise 补丁，地图提供方 API 使用测试替身。OrgChart 渲染和交互逻辑不打桩；这些检查不验证第三方地图瓦片或地图动画。失败截图保存在 `test/cypress/screenshots/demo-collapse.cy.js`。
+
+### 家谱回归测试
+
+运行 `npm run e2e-tests:family-tree`，依次执行单元测试和集成测试、同步示例资源，再运行针对 `demo/family-tree.html` 的独立 Cypress 测试套件。无需单独启动开发服务器。任何家谱测试失败时，该命令都会以失败状态退出。这套测试也包含在现有的 `npm test` 和 `npm run e2e-tests` 命令中。
+
+70 项端到端测试覆盖桌面（1200px）和窄屏（390px）视口：初始成员、头像和父节点图标；夫妻任一方的共享子树控制；左右箭头；祖先链；单配偶状态下的子节点连线；隐藏兄弟家庭后完整恢复夫妻双方；嵌套分支恢复；键盘与焦点行为；快速点击与重复操作；以及动画中间帧的配偶连线透明度和位移同步。头像请求使用仓库中的本地图片，测试等待实际状态变化，而不使用固定延时。截图保存在 `test/cypress/screenshots/family-tree.cy.js` 目录。
+
+## 使用
+
+### 实例化组织结构图
+```js
+var oc = new OrgChart({
+  chartContainer: '#chartContainerId',
+  data: datasource
+});
+```
+
+### 数据源示例
+```js
+{
+  'id': 'rootNode', // 可选属性。将来插件会基于它，创建节点的id，data-parent（当前节点的父节点的id属性）等特性
+  'collapsed': true, // 默认初始化时，当前节点处于折叠状态，其子节点不显示
+  'className': 'top-level', // 可选属性。将来组件会把它的值追加到节点的CSS 类中
+  'nodeTitle': 'name', // 可选属性。插件会以该属性的值为属性，
+  // 来检索数据源，然后渲染默认结构样式的节点的上半部分
+  'nodeContent': 'title', // 可选属性。插件会以该属性的值为属性，
+  // 来检索数据源，然后渲染默认结构样式的节点的下半部分
+  'children': [ // The property stands for nested nodes.
+    { 'name': 'Bo Miao', 'title': 'department manager' },
+    { 'name': 'Su Miao', 'title': 'department manager',
+      'children': [
+        { 'name': 'Tie Hua', 'title': 'senior engineer' },
+        { 'name': 'Hei Hei', 'title': 'senior engineer' }
+      ]
+    },
+    { 'name': 'Yu Jie', 'title': 'department manager' }
+  ],
+  'otherPro': anyValue // 数据源中可以追加任意其他字段，只要你觉得
+  // 在之后的渲染和操作组织结构图时派得上用场
+};
+```
+
+#### 带 parent_id 的平面数组
+
+可以直接传入数据库查询得到的一维记录数组，无需额外转换工具：
+
+```js
+const oc = new OrgChart({
+  chartContainer: '#chart-container',
+  data: [
+    { id: 1, name: 'ELECTRONICS', parent_id: null },
+    { id: 2, name: 'TELEVISIONS', parent_id: 1 },
+    { id: 3, name: 'LCD', parent_id: 2 }
+  ]
+});
+```
+
+非空数组必须恰好有一个根节点，其 `parent_id` 为 `null` 或省略。ID 字段由 `nodeId` 选项指定，默认为 `id`；同一 ID 的数字和字符串形式可以匹配，数值 `0` 也是有效 ID。父记录不必排在子记录前面，同级节点保留输入顺序。重复 ID、缺失父节点、缺失或无效 ID、循环关系会抛出错误；空数组不渲染节点。
+
+组件会复制每条记录，根据 `parent_id` 生成 `children`，其他字段仍可用于 `nodeTitle`、`nodeContent` 和 `createNode`，不会修改原始记录。内部数据源会归一化为嵌套树；节点编辑、选项更新和 `getHierarchy()` 都使用这棵树，不会同步回写为平面表格。原有二维家谱数组保持兼容。参见[完整示例](demo/flat-datasource.html)。
+
+节点关系直接依据当前已加载的结构判断。展开折叠和紧凑布局切换按钮仅在鼠标悬浮时显示，鼠标移出后立即回收，即使节点或按钮仍有焦点也不例外。节点选中高亮保持不变，仅聚焦或点击不会显示按钮。触屏选中仍受支持；参与加载的按钮保持隐藏直至加载完成。悬浮时显示的按钮可聚焦并用 Enter 或空格激活。
+
+`createNode` 回调执行时没有预建的交互按钮，请通过 `icons` 定制图标，不要查询初始化时的箭头元素。按需加载由 demo 或业务层通过 `createNode` 创建独立请求按钮，并使用事件委托处理请求；请求按钮应使用与内置控件不同的行为选择器。加载后调用 `addAncestors()`、`addChildren()` 或 `addDescendants()` 加入真实节点，不需要关系元数据或新的加载回调选项。`getNodeState()` 只描述已加载的关系，不推断服务端尚未加载的数据。旧的关系属性和关系预处理方法不再支持。
+
+### 数据属性
+<table>
+  <thead>
+    <tr>
+      <th>名称</th>
+      <th>类型</th>
+      <th>描述</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>parent_id</td>
+      <td>string / number / null</td>
+      <td>仅用于平面数组数据源，指向父记录的 ID，ID 字段由 nodeId 指定，默认为 id。根节点设为 null 或省略此字段。参见<a href="#带-parent_id-的平面数组">带 parent_id 的平面数组</a>。</td>
+    </tr>
+  </tbody>
+</table>
+
+### 选项
+<table>
+  <thead>
+    <tr>
+      <th>名称</th>
+      <th>类型</th>
+      <th>必填</th>
+      <th>默认值</th>
+      <th>描述</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>data</td>
+      <td>object / array / HTMLUListElement</td>
+      <td>是</td>
+      <td></td>
+      <td>数据源可以是 JSON 树对象、带 parent_id 的平面记录数组、家谱分组数组或 HTML ul 元素。平面数组和 UL 数据会在内部规范化，后续修改选项时仍会保留编辑结果。</td>
+    </tr>
+    <tr>
+      <td>pan</td>
+      <td>boolean</td>
+      <td>否</td>
+      <td>false</td>
+      <td>启用本选项，用户可以通过鼠标拖拽组织结构图。</td>
+    </tr>
+    <tr>
+      <td>zoom</td>
+      <td>boolean</td>
+      <td>否</td>
+      <td>false</td>
+      <td>启动本选项，用户可以通过鼠标滚轮或触摸板对组织结构图进行缩放。</td>
+    </tr>
+    <tr>
+      <td>minimap</td>
+      <td>boolean</td>
+      <td>否</td>
+      <td>false</td>
+      <td>显示小地图导航。拖动视口框可移动图表，在小地图上使用滚轮可缩放；即使 zoom 为 false，小地图自身的滚轮缩放仍然可用。</td>
+    </tr>
+    <tr>
+      <td>zoominLimit</td>
+      <td>number</td>
+      <td>否</td>
+      <td>7</td>
+      <td>包含边界的最大缩放比例。缩放步长会限制到此边界。上下限必须为有限正数，且下限不能大于上限。</td>
+    </tr>
+    <tr>
+      <td>zoomoutLimit</td>
+      <td>number</td>
+      <td>否</td>
+      <td>0.5</td>
+      <td>包含边界的最小缩放比例，不能大于 zoominLimit。无效的上下限会在替换图表前抛出 RangeError。</td>
+    </tr>
+    <tr>
+      <td>direction</td>
+      <td>string</td>
+      <td>否</td>
+      <td>"t2b"</td>
+      <td>该选项用来设置布局方向。"t2b"代表从上到下，是默认值。"b2t"代表从下到上。"l2r"代表从左到右。"r2l"代表从右到左。</td>
+    </tr>
+    <tr>
+      <td>verticalLevel</td>
+      <td>integer(>=2)</td>
+      <td>否</td>
+      <td></td>
+      <td>表示组织结构图从哪一层开始，从水平布局节点转变为垂直布局节点。</td>
+    </tr>
+    <tr>
+      <td>toggleSiblingsResp</td>
+      <td>boolean</td>
+      <td>否</td>
+      <td>false</td>
+      <td>启动该选项，用户点击了节点的两侧箭头按钮时，会展开/折叠一侧的兄弟节点；默认的行为是用户点击了节点任何一侧的箭头按钮，都会折叠起所有的兄弟节点，不区分左右。</td>
+    </tr>
+    <tr>
+      <td>visibleLevel</td>
+      <td>非负整数或布尔值</td>
+      <td>否</td>
+      <td>999</td>
+      <td>指定初始展开深度。true 使用默认深度（999）；false 只显示第一层；0 隐藏所有初始节点。更深的分支可以随后展开。</td>
+    </tr>
+    <tr>
+      <td>nodeTitle</td>
+      <td>string</td>
+      <td>否</td>
+      <td>"name"</td>
+      <td>将默认节点结构中的标题部分关联到数据源中的一个属性</td>
+    </tr>
+    <tr>
+      <td>nodeContent</td>
+      <td>string</td>
+      <td>否</td>
+      <td></td>
+      <td>将默认节点结构中的内容部分关联到数据源中的一个属性</td>
+    </tr>
+    <tr>
+      <td>nodeId</td>
+      <td>string</td>
+      <td>no</td>
+      <td>"id"</td>
+      <td>选取一个数据源中的字段作为组织结构图中的每个节点的唯一标识</td>
+    </tr>
+    <tr>
+      <td>nodeTemplate</td>
+      <td>function</td>
+      <td>否</td>
+      <td></td>
+      <td>应该为该选项提供一个节点结构模版生成函数，该函数只接收一个参数，就是涵盖子树渲染的数据源片段。</td>
+    </tr>
+    <tr>
+      <td>createNode</td>
+      <td>function</td>
+      <td>否</td>
+      <td></td>
+      <td>为该选项提供的函数，会在默认节点结构创建完毕后调用。利用传入的两个参数--"node"和"data"，可以帮助开发者定制或改动现有的节点结构。</td>
+    </tr>
+    <tr>
+      <td>exportButton</td>
+      <td>boolean</td>
+      <td>否</td>
+      <td>false</td>
+      <td>启用该选项，插件会追加“导出”按钮到组织结构图的容器DIV里。</td>
+    </tr>
+    <tr>
+      <td>exportButtonName</td>
+      <td>string</td>
+      <td>否</td>
+      <td>"Export"</td>
+      <td>导出按钮的名字。</td>
+    </tr>
+    <tr>
+      <td>exportFilename</td>
+      <td>string</td>
+      <td>否</td>
+      <td>"OrgChart"</td>
+      <td>导出文件的文件名。</td>
+    </tr>
+    <tr>
+      <td>exportFileextension</td>
+      <td>string</td>
+      <td>否</td>
+      <td>"png"</td>
+      <td>导出文件的扩展名。</td>
+    </tr>
+    <tr>
+      <td>exportScale</td>
+      <td>number</td>
+      <td>否</td>
+      <td>2</td>
+      <td>导出画布的分辨率倍数，PNG 和 PDF 均适用；PDF 页面保留图表的逻辑尺寸。非正数会回退为 1。</td>
+    </tr>
+    <tr>
+      <td>chartClass</td>
+      <td>string</td>
+      <td>否</td>
+      <td>""</td>
+      <td>通过指定该选项，来给组织结构图追加自定义的CSSl类名，尤其是在你的组织结构图容器中要承载夺冠chart的时候，这个选项就显得很重要了。</td>
+    </tr>
+    <tr>
+      <td>draggable</td>
+      <td>boolean</td>
+      <td>否</td>
+      <td>false</td>
+      <td>启用该选项，用户就可以拖放节点的方式改变组织结构图的结构了。**注意：**将当前的某个父节点拖放到其下面的某个子节点里，这样的操作是不允许的。因为如果插件顺从了这样的操作，会产生孤立的子树；本选项在IE浏览器上不可用。</td>
+    </tr>
+    <tr>
+      <td>dropCriteria</td>
+      <td>function</td>
+      <td>否</td>
+      <td></td>
+      <td>用户可以通过该选项定制更细致的拖放节点的限制准则。你需要为该选项提供一个返回boolean值的函数，该函数用来判断当拖放操作结束时，是否允许将当前拖拽的节点从拖动区域摘出来插入到松放区域里。该函数接受3个参数--draggedNode, dragZone, dropZone。</td>
+    </tr>
+    <tr>
+      <td>initCompleted</td>
+      <td>function</td>
+      <td>否</td>
+      <td></td>
+      <td>组织结构图初始化完成后，该选项指定的回调函数被触发。该函数接受一个参数--"chart", 即初始化后的组织结构图元素。</td>
+    </tr>
+    <tr>
+      <td>icons</td>
+      <td>json</td>
+      <td>否</td>
+      <td></td>
+      <td>自定义图标的 CSS 类名。部分图标对象会逐字段与默认值合并，父节点图标使用 icons.parentNode 设置。
+        <pre>
+          <code>
+'icons': {
+  'theme': 'fa-solid fa-sm',
+  'parentNode': 'fa-user-tie',
+  'expandToUp': 'fa-angles-up',
+  'collapseToDown': 'fa-angles-down',
+  'collapseToLeft': 'fa-angles-left',
+  'expandToRight': 'fa-angles-right',
+  'collapsed': 'fa-circle-plus',
+  'expanded': 'fa-circle-minus'
+}
+          </code>
+        </pre>
+      </td>
+    </tr>
+    <tr>
+      <td>compact</td>
+      <td>布尔值或函数</td>
+      <td>否</td>
+      <td></td>
+      <td>true 会将所有分支设为紧凑布局；接收节点数据的回调可选择额外的紧凑分支。节点数据中显式设置的 compact 属性会保留。在适用的节点上，垂直或混合布局优先。</td>
+    </tr>
+  </tbody>
+</table>
+
+### 方法
+使用 `new OrgChart(options)` 创建实例。`chartContainer` 和 `chart` 属性分别提供原生容器元素与已渲染的组织结构图元素。
+
+```js
+const oc = new OrgChart({ chartContainer: '#chartContainerId', data: datasource });
+```
+
+公开 API 包括：`init`、`destroy`、`setOptions`、`attachMinimap`、`detachMinimap`、`updateMinimap`、`addAncestors`、`addDescendants`、`addParent`、`addSiblings`、`addChildren`、`removeNodes`、`getHierarchy`、`getFlatDatasource`、`getNodeState`、`getParent`、`getChildren`、`getSiblings`、`getRelatedNodes`、`hideParent`、`showParent`、`hideChildren`、`showChildren`、`hideSiblings`、`showSiblings`、`setChartScale`、`export`、`exportPNG` 和 `exportPDF`。其中节点和图表参数均为原生 `HTMLElement`。
+
+#### 数据与生命周期契约
+初始化和编辑先复制节点记录及子节点数组，再添加内部布局信息，不修改原始数据。`createNode` 接收实例拥有的数据记录。请通过 `getHierarchy(true)` 或 `getFlatDatasource()` 获取当前编辑结果，不要依赖原始输入对象变化。默认标题和内容按文本渲染；HTML 应放在明确可信或经过净化的 `nodeTemplate` 中。
+
+从 v8 开始，标题字段中的 `<a>` 字符串会原样显示。要保留默认节点布局和控件，请将标题文字存为纯文本，再用 `createNode` 创建链接：
+
+```js
+new OrgChart({
+  chartContainer: '#chart-container',
+  data: { id: 'root', name: 'some text' },
+  createNode: function (node, data) {
+    if (data.id !== 'root') return;
+    const title = node.querySelector(':scope > .title');
+    const link = node.ownerDocument.createElement('a');
+    link.href = 'something.html';
+    link.textContent = data.name;
+    title.replaceChild(link, title.lastChild);
+  }
+});
+```
+
+链接可以正常跳转，无需自定义点击处理函数。如果 URL 来自不可信的数据，请先验证再赋给 `href`。
+
+紧凑和家谱编辑尽可能只更新受影响分支，并保留选中、键盘焦点、展开和视口位置。重建分支中的节点可能被替换，应重新查询这些元素；子树更新不会替换无关分支。替换根数据或修改配置仍会重建图表。移除图表容器前调用 `destroy()`，释放全局监听器、Observer、待完成动画、拖拽预览和生成的控件。删除树根节点使用相同清理流程。
+
+可在 `.orgchart` 上覆盖 `--oc-node-width`、`--oc-row-height`、`--oc-line-color`、`--oc-hover-color`、`--oc-control-color` 和 `--oc-control-hover-color`，定制默认模板及其关联几何。`--oc-duration` 控制分支过渡；减少动态效果偏好会关闭过渡，且不会阻塞状态清理。导航和 Observer 引起的小地图刷新按帧合并；公开 `updateMinimap()` 仍同步执行。
+
+独立脚本内部按生命周期、小地图、视口、数据查询、可见性、拖拽、渲染编辑和导出划分职责模块。这些内部模块不是新增公开 API；加载和发布仍使用一个脚本和一个样式表。
+
+#### API 参考
+| 调用 | 参数 | 返回值与调用行为 |
+| --- | --- | --- |
+| `oc.init(options)` | 部分选项对象；传入 `data` 可替换数据源。 | 重新构建图表并返回 `oc`。 |
+| `oc.destroy()` | 无。 | 释放图表资源和生成控件，恢复接管的容器样式，将 `chart` 设为 `null`，返回 `oc`；可重复调用。 |
+| `oc.setOptions(options)`<br>`oc.setOptions(name, value)` | 部分选项对象，或选项名称及对应值。 | 原地更新导航与导出设置；数据、布局或节点渲染设置会重建图表；返回 `oc`。 |
+| `oc.attachMinimap()`<br>`oc.detachMinimap()`<br>`oc.updateMinimap(forceRefresh)` | `forceRefresh` 可选；传入 `true` 会重绘节点预览。 | 创建、移除或刷新小地图。常规启用应使用 `setOptions('minimap', value)`。 |
+| `oc.addAncestors(data, parentId)` | 祖先数据，以及接收原根节点的祖先节点 id。 | 插入祖先层级；无返回值。 |
+| `oc.addDescendants(data, parent)` | 后代数据数组和已渲染的父 `.node`。 | 追加后代层级；无返回值。 |
+| `oc.addParent(currentRoot, data)` | 已渲染的根 `.node` 和新父节点数据。 | 用新父节点包裹当前根；无返回值。 |
+| `oc.addSiblings(node, data)`<br>`oc.addChildren(node, data)` | 已渲染的 `.node` 和兄弟节点或子节点数据数组。 | 增加渲染节点；无返回值。 |
+| `oc.removeNodes(node)` | 要删除的已渲染 `.node`。 | 删除该节点及其后代；无返回值。 |
+| `oc.getHierarchy(includeNodeData)` | 可选布尔值，默认 `false`。 | 树数据返回层级对象，家谱数据返回分组数组；图表或必要节点 id 不可用时返回错误字符串。 |
+| `oc.getFlatDatasource()` | 无。 | 返回包含节点数据和当前 parent_id 的平面记录数组，根节点为 null；家谱分组额外生成 family_id。错误返回与 getHierarchy() 一致。 |
+| `oc.getNodeState(node, relation)` | 已渲染 `.node`；`relation` 为 `parent`、`children` 或 `siblings`。 | 返回 `{ exist, visible }`。 |
+| `oc.getParent(node)` | 已渲染 `.node`。 | 返回父 `.node`，不存在时返回 `null`。 |
+| `oc.getChildren(node)`<br>`oc.getSiblings(node)` | 已渲染 `.node`。 | 返回直接子节点或兄弟节点 `.node` 元素数组。 |
+| `oc.getRelatedNodes(node, relation)` | 已渲染 `.node`；`relation` 为 `parent`、`children` 或 `siblings`。 | 通用关联查询；parent 返回节点或 `null`，其他关系返回数组。 |
+| `oc.hideParent(node)` / `oc.showParent(node)`<br>`oc.hideChildren(node)` / `oc.showChildren(node)` | 已渲染 `.node`。 | 通过图表过渡隐藏或显示关联分支；无返回值。 |
+| `oc.hideSiblings(node, direction)`<br>`oc.showSiblings(node, direction)` | 已渲染 `.node`；可选 `direction` 为 `left` 或 `right`。 | 隐藏或显示指定一侧的兄弟节点；省略方向时处理全部兄弟节点；无返回值。 |
+| `oc.setChartScale(chart, multiplier, zoomAnchor)` | 通常传入 `oc.chart`；正数的相对缩放倍数；可选视口坐标 `{ x, y }`。 | 在配置的缩放范围内缩放，提供 `zoomAnchor` 时固定该点。 |
+| `oc.export(filename, extension)` | 可选文件名和 `png` 或 `pdf` 扩展名。 | 返回 Promise，下载后完成并提供渲染 canvas；不可用或忙碌时返回 `false`。错误使 Promise 拒绝，并触发带 `detail.error` 的 `export-error.orgchart`；成功和失败都会清理遮罩。需要 html2canvas；PDF 还需要 jsPDF。 |
+| `oc.exportPNG(canvas, filename)`<br>`oc.exportPDF(canvas, filename, exportScale)` | 已准备的 canvas、文件名；PDF 缩放默认 `1`。 | 将传入 canvas 直接下载为 PNG 或 PDF；通常应调用 `export()`。 |
+
+#### init(newOptions)
+当你想基于新的options或数据源刷新组织结构图时，这个方法就派上用场了。
+
+#### setOptions(options) / setOptions(name, value)
+无需重新构建图表即可更新 `pan`、`zoom`、`minimap`、缩放上下限，以及导出的分辨率倍数、文件名和扩展名。其他选项会重建图表。可传入部分选项对象，或选项名称及对应值。后续 `init()` 调用会保留这些变更，图标默认值逐字段合并。重建后应重新查询节点元素。
+
+#### attachMinimap() / detachMinimap()
+创建或移除当前图表的小地图覆盖层。通常应使用 `setOptions('minimap', true|false)`，以保证选项状态和覆盖层保持同步。
+
+#### updateMinimap(forceRefresh)
+在修改图表变换或布局后重新计算小地图视口。传入 `true` 会重绘小地图中的节点预览。
+
+#### addAncestors(data, parentId)
+为当前的组织结构图增加祖先节点，可以不止一个层级。
+<table>
+  <thead>
+    <tr>
+      <th>名称</th>
+      <th>类型</th>
+      <th>必填</th>
+      <th>默认值</th>
+      <th>描述</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>data</td>
+      <td>json</td>
+      <td>是</td>
+      <td></td>
+      <td>用于构造祖先节点的数据源</td>
+    </tr>
+    <tr>
+      <td>parentId</td>
+      <td>string</td>
+      <td>yes</td>
+      <td></td>
+      <td>将当前的组织结构图追加到某一个祖先节点里，该节点的id</td>
+    </tr>
+  </tbody>
+</table>
+
+#### addDescendants(data, parent)
+为指定的父节点增加后代节点。
+<table>
+  <thead>
+    <tr>
+      <th>名称</th>
+      <th>类型</th>
+      <th>必填</th>
+      <th>默认值</th>
+      <th>描述</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>data</td>
+      <td>array</td>
+      <td>yes</td>
+      <td></td>
+      <td>用于构造后代节点的数据源</td>
+    </tr>
+    <tr>
+      <td>parent</td>
+      <td>HTMLElement</td>
+      <td>yes</td>
+      <td></td>
+      <td>后代节点要追加到的父节点对象</td>
+    </tr>
+  </tbody>
+</table>
+
+#### addParent(currentRoot, data)
+为当前的组织结构图增加父节点。
+<table>
+  <thead>
+    <tr>
+      <th>名称</th>
+      <th>类型</th>
+      <th>必填</th>
+      <th>默认值</th>
+      <th>描述</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>currentRoot</td>
+      <td>HTMLElement</td>
+      <td>是</td>
+      <td></td>
+      <td>当前组织结构图的根节点，新父节点会包裹这个根节点</td>
+    </tr>
+    <tr>
+      <td>data</td>
+      <td>json object</td>
+      <td>是</td>
+      <td></td>
+      <td>构造根节点的数据源</td>
+    </tr>
+  </tbody>
+</table>
+
+#### addSiblings(node, data)
+为指定的节点增加兄弟节点。
+<table>
+  <thead>
+    <tr>
+    <th>名称</th>
+    <th>类型</th>
+    <th>必填</th>
+    <th>默认值</th>
+    <th>描述</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>node</td>
+      <td>HTMLElement</td>
+      <td>是</td>
+      <td></td>
+      <td>基于该节点增加其兄弟节点</td>
+    </tr>
+    <tr>
+      <td>data</td>
+      <td>array</td>
+      <td>是</td>
+      <td></td>
+      <td>用于构造兄弟节点的数据源</td>
+    </tr>
+  </tbody>
+</table>
+
+#### addChildren(node, data)
+为指定的节点增加孩子节点。
+<table>
+  <thead>
+    <tr>
+      <th>名称</th>
+      <th>类型</th>
+      <th>必填</th>
+      <th>默认值</th>
+      <th>描述</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>node</td>
+      <td>HTMLElement</td>
+      <td>是</td>
+      <td></td>
+      <td>基于该节点增加其孩子节点</td>
+    </tr>
+    <tr>
+      <td>data</td>
+      <td>array</td>
+      <td>是</td>
+      <td></td>
+      <td>构造孩子节点的数据源</td>
+    </tr>
+  </tbody>
+</table>
+
+#### removeNodes(node)
+删除指定的节点及其后代节点。
+<table>
+  <thead>
+    <tr>
+      <th>名称</th>
+      <th>类型</th>
+      <th>必填</th>
+      <th>默认值</th>
+      <th>描述</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>node</td>
+      <td>HTMLElement</td>
+      <td>是</td>
+      <td></td>
+      <td>待删除的节点。</td>
+    </tr>
+  </tbody>
+</table>
+
+#### getHierarchy()
+这个方法被设计用来提供组织结构图的层次结构关系。举个例子，当你采取某种手段对当前的组织结构图的结构进行了改动后，可以调用本方法获得最新的结构，并将其保存到后台。
+
+<table>
+  <tr>
+    <th>名称</th>
+    <th>类型</th>
+    <th>必填</th>
+    <th>默认值</th>
+    <th>描述</th>
+  </tr>
+  <tr>
+    <td>includeNodeData</td>
+    <td>Boolean</td>
+    <td>否</td>
+    <td>false</td>
+    <td>如果传入的该参数为true，那么导出的层次结构对象中就加入nodeData数据。</td>
+  </tr>
+</table>
+
+#### getFlatDatasource()
+按深度优先顺序返回全部已加载节点的平面数组快照，包括已折叠或隐藏的后代。节点字段与 `getHierarchy(true)` 相同，根据配置的 `nodeId` 重新计算 `parent_id`，并移除 `children`、`level` 和内部字段 `parentId`。根记录的 `parent_id` 为 `null`，导出不会修改图表数据。图表、节点或必要 ID 缺失时，返回与 `getHierarchy()` 相同的错误字符串。
+
+```js
+const records = oc.getFlatDatasource();
+```
+
+普通树的返回数组可以直接作为 `data` 重新渲染。家谱数据会额外生成同组共享的 `family_id`，例如 `family-1`；它们描述本次导出的分组，会替换原有 `family_id`，不是持久化的家庭标识。重建家谱时应使用[平面家谱示例](demo/family-tree-with-flat-datasource.html)中的转换代码，而不是把记录直接作为单根平面数据源传入。参见 [getFlatDatasource 示例](demo/get-flat-datasource.html)，查看节点移动后的重复导出。
+
+#### hideParent(node)
+隐藏指定节点的父节点。当然其兄弟节点及祖先节点也一并隐藏了。
+<table>
+  <tr>
+    <th>名称</th>
+    <th>类型</th>
+    <th>必填</th>
+    <th>默认值</th>
+    <th>描述</th>
+  </tr>
+  <tr>
+    <td>node</td>
+    <td>HTMLElement</td>
+    <td>Yes</td>
+    <td>None</td>
+    <td>指定节点元素。</td>
+  </tr>
+</table>
+
+#### showParent(node)
+显示指定节点的父节点。但不包括更上一层的祖先节点。
+
+<table>
+  <tr>
+    <th>名称</th>
+    <th>类型</th>
+    <th>必填</th>
+    <th>默认值</th>
+    <th>描述</th>
+  </tr>
+  <tr>
+    <td>node</td>
+    <td>HTMLElement</td>
+    <td>是</td>
+    <td></td>
+    <td>指定节点元素。</td>
+  </tr>
+</table>
+
+#### hideChildren(node)
+隐藏指定节点的孩子节点。当然这其中包含了所有的后代节点。
+
+<table>
+  <tr>
+    <th>名称</th>
+    <th>类型</th>
+    <th>必填</th>
+    <th>默认值</th>
+    <th>描述</th>
+  </tr>
+  <tr>
+    <td>node</td>
+    <td>HTMLElement</td>
+    <td>是</td>
+    <td></td>
+    <td>指定节点元素。</td>
+  </tr>
+</table>
+
+#### showChildren(node)
+显示指定节点的孩子节点。默认只显示紧邻的下一个层级，并不包括所有的后代节点。
+
+<table>
+  <tr>
+    <th>名称</th>
+    <th>类型</th>
+    <th>必填</th>
+    <th>默认值</th>
+    <th>描述</th>
+  </tr>
+  <tr>
+    <td>node</td>
+    <td>HTMLElement</td>
+    <td>是</td>
+    <td></td>
+    <td>指定节点元素。</td>
+  </tr>
+</table>
+
+#### hideSiblings(node, direction)
+隐藏指定节点的兄弟节点。
+
+<table>
+  <tr>
+    <th>名称</th>
+    <th>类型</th>
+    <th>必填</th>
+    <th>默认值</th>
+    <th>描述</th>
+  </tr>
+  <tr>
+    <td>node</td>
+    <td>HTMLElement</td>
+    <td>是</td>
+    <td></td>
+    <td>指定节点元素。</td>
+  </tr>
+  <tr>
+    <td>direction</td>
+    <td>string</td>
+    <td>否</td>
+    <td></td>
+    <td>可供选择的值有"left"和"rigth". 如果指定某一侧，就只隐藏某一侧的兄弟节点。如果不提供该参数，就隐藏所有的兄弟节点</td>
+  </tr>
+</table>
+
+#### showSiblings(node, direction)
+显示指定节点的兄弟节点。
+
+<table>
+  <tr>
+    <th>名称</th>
+    <th>类型</th>
+    <th>必填</th>
+    <th>默认值</th>
+    <th>描述</th>
+  </tr>
+  <tr>
+    <td>node</td>
+    <td>HTMLElement</td>
+    <td>是</td>
+    <td></td>
+    <td>指定节点元素。</td>
+  </tr>
+  <tr>
+    <td>direction</td>
+    <td>string</td>
+    <td>否</td>
+    <td></td>
+    <td>可供选择的值有"left"和"rigth". 如果指定某一侧，就只显示某一侧的兄弟节点。如果不提供该参数，就显示所有的兄弟节点</td>
+  </tr>
+</table>
+
+#### getNodeState(node, relation)
+该方法帮你了解指定节点的相关节点的显示状况。
+
+<table>
+  <tr>
+    <th>名称</th>
+    <th>类型</th>
+    <th>必填</th>
+    <th>默认值</th>
+    <th>描述</th>
+  </tr>
+  <tr>
+    <td>node</td>
+    <td>HTMLElement</td>
+    <td>是</td>
+    <td></td>
+    <td>指定节点元素。</td>
+  </tr>
+  <tr>
+    <td>relation</td>
+    <td>String</td>
+    <td>是</td>
+    <td></td>
+    <td>可选的值有--"parent", "children" 和 "siblings"。 指定明确的关系，然后本方法返回给你相关节点的显示状态。</td>
+  </tr>
+</table>
+
+本方法的返回对象的结构如下:
+```js
+{
+  "exist": true|false, // 标识你想了解的父节点，孩子节点，兄弟节点是否存在
+  "visible":true|false, // 标识相关节点当前是否可见
+}
+```
+#### getRelatedNodes(node, relation)
+获得指定节点的关联节点。
+
+<table>
+  <tr>
+    <th>名称</th>
+    <th>类型</th>
+    <th>必填</th>
+    <th>默认值</th>
+    <th>描述</th>
+  </tr>
+  <tr>
+    <td>node</td>
+    <td>HTMLElement</td>
+    <td>是</td>
+    <td></td>
+    <td>指定节点元素。</td>
+  </tr>
+  <tr>
+    <td>relation</td>
+    <td>String</td>
+    <td>是</td>
+    <td></td>
+    <td>可选的值有--"parent", "children" 和 "siblings"。用来指定具体的关系。</td>
+  </tr>
+</table>
+
+#### getParent(node)
+返回指定节点的父节点；如果不存在父节点，则返回 `null`。
+
+#### getChildren(node)
+返回指定节点的直接子节点数组。返回值中的每一项都是原生 `HTMLElement`。
+
+#### getSiblings(node)
+返回指定节点的兄弟节点数组。返回值中的每一项都是原生 `HTMLElement`。
+
+#### setChartScale(chart, newScale, zoomAnchor)
+用这个方法可以帮你为指定的组织结构图设置新的scale系数。
+
+`zoomAnchor` 为可选参数，格式为视口坐标 `{ x, y }`。提供该参数后，缩放时会固定该坐标点。
+
+<table>
+  <tr>
+    <th>名称</th>
+    <th>类型</th>
+    <th>必填</th>
+    <th>默认值</th>
+    <th>描述</th>
+  </tr>
+  <tr>
+    <td>chart</td>
+    <td>HTMLElement</td>
+    <td>是</td>
+    <td>None</td>
+    <td>组织结构图容器中的某一个图。</td>
+  </tr>
+  <tr>
+    <td>newScale</td>
+    <td>Float</td>
+    <td>是</td>
+    <td>None</td>
+    <td>用于缩放组织结构图的缩放系数。</td>
+  </tr>
+</table>
+
+#### export(exportFilename, exportFileextension)
+将当前的组织结构图导出为png图片或pdf文档。
+
+<table>
+  <tr>
+    <th>名称</th>
+    <th>类型</th>
+    <th>必填</th>
+    <th>默认值</th>
+    <th>描述</th>
+  </tr>
+  <tr>
+    <td>exportFilename</td>
+    <td>String</td>
+    <td>否</td>
+    <td>'OrgChart'</td>
+    <td>导出文件的文件名。</td>
+  </tr>
+  <tr>
+    <td>exportFileextension</td>
+    <td>String</td>
+    <td>否</td>
+    <td>'png'</td>
+    <td>导出文件的扩展名</td>
+  </tr>
+</table>
+
+#### exportPNG(canvas, exportFilename)
+将准备好的 canvas 导出为 PNG 下载。当应用自行提供 canvas 时可直接调用；大多数场景应使用 `export()`。
+
+#### exportPDF(canvas, exportFilename, exportScale)
+将准备好的 canvas 导出为 PDF 下载。`exportScale` 是 canvas 的渲染缩放比例，用于保持 PDF 的逻辑尺寸；大多数场景应使用 `export()`。
+
+### 事件
+
+OrgChart 会派发可冒泡的原生 `CustomEvent`。请使用 `addEventListener` 订阅，事件参数位于 `event.detail`。
+
+```js
+oc.chart.addEventListener('nodedrop.orgchart', function (event) {
+  const { draggedNode, dragZone, dropZone } = event.detail;
+});
+```
+
+<table>
+  <thead>
+    <tr>
+    <th>类型</th>
+    <th>附带参数</th>
+    <th>描述</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>nodedrop.orgchart</td>
+      <td><code>event.detail</code>: draggedNode, dragZone, dropZone</td>
+      <td>在节点移动前于图表元素上触发。调用 <code>event.preventDefault()</code> 可取消本次拖放。</td>
+    </tr>
+    <tr>
+      <td>otherdropped.orgchart</td>
+      <td><code>event.detail</code>: draggedItem, dropZone</td>
+      <td>非 OrgChart 的可拖放项被放到节点上时，于图表元素上触发。</td>
+    </tr>
+    <tr>
+      <td>init.orgchart</td>
+      <td>无；<code>event.target</code> 为图表元素</td>
+      <td>图表渲染完成后触发。</td>
+    </tr>
+    <tr>
+      <td>show-[relation].orgchart</td>
+      <td></td>
+      <td>关联节点显示时在该节点上触发；<code>relation</code> 为 parent、children 或 siblings。</td>
+    </tr>
+    <tr>
+      <td>hide-[relation].orgchart</td>
+      <td></td>
+      <td>关联节点隐藏时在该节点上触发；<code>relation</code> 为 parent、children 或 siblings。</td>
+    </tr>
+  </tbody>
+</table>
+
+### Tips
+#### 默认的展开/折叠节点功能虽然很好，但是我想禁掉它，咋办？
+关于这个需求的展开讨论可以看这个[问题](https://github.com/dabeng/OrgChart/issues/25)。感谢[der-robert](https://github.com/der-robert)和[ActiveScottShaw](https://github.com/ActiveScottShaw)的非常有建设性的讨论:blush:
+
+我们提供了一个CSS类"noncollapsable"，可以方便地完成这件事。
+```js
+oc.chart.classList.add('noncollapsable'); // 禁掉展开/折叠
+
+oc.chart.classList.remove('noncollapsable'); // 开启展开/折叠
+```
+
+#### 为啥根节点消失了，看不到了？
+比如说我渲染了一个非常庞大的组织结构图，同时我启用了“平移”特性，这时如果我隐藏掉某个节点的大量的后代节点，可能会导致上层的一些节点在当前可视区域内消失。
+跟多的细节，可以参考这个[问题](https://github.com/dabeng/OrgChart/issues/85)的讨论。感谢[manuel-84](https://github.com/manuel-84) 的问题抛出 :blush:
+
+## 浏览器兼容性检查
+- Chrome 19+
+- Firefox 4+
+- Safari 6+
+- Opera 15+
+- IE 10+
