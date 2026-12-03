@@ -31,63 +31,68 @@ Unfortunately, it's long time not to see the update of jOrgChart. on the other h
 - touch-enabled plugin for mobile device.
 
 ## Installation
-From a project next to this checkout, run `npm install ../OrgChart.js`. With a bundler:
+Install with `npm install @dabeng/orgchartjs`. With a bundler:
 
 ```js
-import OrgChart from 'orgchart.js';
-import 'orgchart.js/dist/css/orgchart.css';
+import OrgChart from '@dabeng/orgchartjs';
+import '@dabeng/orgchartjs/dist/css/orgchart.css';
 
 const chart = new OrgChart(document.querySelector('#chart-container'), {
   data: { id: 'team', name: 'Team', children: [{ id: 'design', name: 'Design' }] }
 });
 ```
 
-Without a bundler, link `dist/css/orgchart.css` and either import `./index.mjs` in a browser module or load `dist/js/orgchart.js` as a classic script (`window.OrgChart`). In a CommonJS environment with a DOM, use `require('orgchart.js')`. Load `html2canvas` for PNG/PDF export and `jsPDF` additionally for PDF.
+Without a bundler, link `dist/css/orgchart.css` and either import `./index.mjs` in a browser module or load `dist/js/orgchart.js` as a classic script (`window.OrgChart`). In a CommonJS environment with a DOM, use `require('@dabeng/orgchartjs')`. Load `html2canvas` for PNG/PDF export and `jsPDF` additionally for PDF.
 
 ### Development
 
 Use Node.js 24.15 or newer in the 24.x line and run `npm ci`. For the browser suites, install Chrome and the test browsers (`npx puppeteer browsers install chrome` and `npx cypress install`). `npm run addAssets` prepares the local demos; `npm start` serves them. `npm run build` runs the unit, integration, option compatibility and Cypress suites and rebuilds `dist` from `src`.
 
-## [Demos on github pages](https://dabeng.github.io/OrgChart/)
+### Publishing
+
+- **npm:** Configure a GitHub Actions trusted publisher for `@dabeng/orgchartjs` on npm, using the source repository and workflow filename `publish.yaml`. If the package does not exist and you cannot configure its publisher yet, run `npm run build` and `npm publish --access public` once as the scope owner. For subsequent releases, run `npm version patch` (or `minor` / `major`), then `git push --follow-tags origin HEAD`. A tag such as `v2.0.1` must match the package version; CI builds, tests and publishes it without an npm token.
+- **Demos:** Run `npm run deploy:demo` with Git push access to `dabeng/orgchartjs`. It publishes the contents of `demo/` to that repository's `gh-pages` branch. To serve `/orgchartjs/` while keeping the source repository named `OrgChart.js`, create `dabeng/orgchartjs` as a separate public Pages repository. After the first deployment, select **Settings > Pages > Deploy from a branch > gh-pages > / (root)** in the target repository.
+
+## [Demos on GitHub Pages](https://dabeng.github.io/orgchartjs/)
 ## [Demos based on nested ul](https://codepen.io/collection/xKmPeK)
 ## [Demos based on nested table](https://codepen.io/collection/AWxGVb/) (obsolete)
 
 ### online demos
-- [I want to render 10,000 nodes within 500 milliseconds](https://dabeng.github.io/OrgChart/10000-nodes.html)
+- [I want to render 10,000 nodes within 500 milliseconds](https://dabeng.github.io/orgchartjs/10000-nodes.html)
 
 ![10000-nodes](http://dabeng.github.io/OrgChart/img/10000-nodes.png)
 
-- [using ul datasource](https://dabeng.github.io/OrgChart/ul-datasource.html)(this feature comes from [Tobyee's good idea :blush:](https://github.com/dabeng/OrgChart/issues/1))
+- [using ul datasource](https://dabeng.github.io/orgchartjs/ul-datasource.html)(this feature comes from [Tobyee's good idea :blush:](https://github.com/dabeng/OrgChart/issues/1))
 
-- [using local datasource](https://dabeng.github.io/OrgChart/local-datasource.html)
+- [using local datasource](https://dabeng.github.io/orgchartjs/local-datasource.html)
 
-- [using flat rows with parent_id](https://dabeng.github.io/OrgChart/flat-datasource.html)
+- [using flat rows with parent_id](https://dabeng.github.io/orgchartjs/flat-datasource.html)
 
-- [I wanna pan&zoom the orgchart](https://dabeng.github.io/OrgChart/pan-zoom.html)
+- [I wanna pan&zoom the orgchart](https://dabeng.github.io/orgchartjs/pan-zoom.html)
 
 - I wanna align orgchart with different orientation**(this feature comes from [the good idea of fvlima and badulesia :blush:](https://github.com/dabeng/OrgChart/issues/5))
 
   Top to Bottom -- default direction, as you can see all other examples on this page.
 
-  [Bottom to Top](https://dabeng.github.io/OrgChart/bottom2top.html)
+  [Bottom to Top](https://dabeng.github.io/orgchartjs/bottom2top.html)
 
-  [Left to Right](https://dabeng.github.io/OrgChart/left2right.html)
+  [Left to Right](https://dabeng.github.io/orgchartjs/left2right.html)
 
-  [Right to Left](https://dabeng.github.io/OrgChart/right2left.html)
+  [Right to Left](https://dabeng.github.io/orgchartjs/right2left.html)
 
-- [I wanna show/hide left/right sibling nodes respectively by clicking left/right arrow](https://dabeng.github.io/OrgChart/toggle-sibs-resp.html)
+- [I wanna show/hide left/right sibling nodes respectively by clicking left/right arrow](https://dabeng.github.io/orgchartjs/toggle-sibs-resp.html)
 
-- [I wanna load datasource through ajax](https://dabeng.github.io/OrgChart/ajax-datasource.html)
+- [I wanna load datasource through ajax](https://dabeng.github.io/orgchartjs/ajax-datasource.html)
 
-- [I wanna load data on-demand](https://dabeng.github.io/OrgChart/ondemand-loading-data.html)
+- [I wanna load data on-demand](https://dabeng.github.io/orgchartjs/ondemand-loading-data.html)
 
 ![ondemand-loading-data](http://dabeng.github.io/OrgChart/img/ondemand-loading-data.gif)
 
 **Note:** the library manages expand/collapse controls only for loaded nodes. The demo creates separate request buttons and handles loading through application code; no relationship metadata or loading callback option is required.
 
-- [I wanna customize the structure of node](https://dabeng.github.io/OrgChart/option-createNode.html)
+- [I wanna customize the structure of node](https://dabeng.github.io/orgchartjs/option-createNode.html)
 
-- [I wanna export the organization chart as a picture](https://dabeng.github.io/OrgChart/export-chart.html)
+- [I wanna export the organization chart as a picture](https://dabeng.github.io/orgchartjs/export-chart.html)
 
 Here, we need the help from [html2canvas](https://github.com/niklasvh/html2canvas).
 
@@ -99,35 +104,35 @@ Here, we need the help from [html2canvas](https://github.com/niklasvh/html2canva
 
 (3) Besides, if you wanna export a pdf format or your orgchart includes picture, you have to introduce [jspdf](https://github.com/MrRio/jsPDF) and set "exportFileextension" option to "pdf".
 
-- [I wanna export the orgchart with nodes containing pictures](https://dabeng.github.io/OrgChart/export-chart-with-pictures.html)
+- [I wanna export the orgchart with nodes containing pictures](https://dabeng.github.io/orgchartjs/export-chart-with-pictures.html)
 
 You need to set crossorigin to anonymous for your img tags.
 
 ![export-chart-with-pictures](http://dabeng.github.io/OrgChart/img/export-chart-with-pictures.png)
 
-- [I wanna itegrate organization chart with geographic information](https://dabeng.github.io/OrgChart/integrate-map.html)
+- [I wanna itegrate organization chart with geographic information](https://dabeng.github.io/orgchartjs/integrate-map.html)
 
 Here, we fall back on [OpenLayers](https://github.com/openlayers/ol3). It's the most aewsome open-source js library for Web GIS you sholdn't miss.
 
-- [I wanna edit orgchart](https://dabeng.github.io/OrgChart/edit-chart.html)
+- [I wanna edit orgchart](https://dabeng.github.io/orgchartjs/edit-chart.html)
 
 With the help of exposed core methods(addParent(), addSiblings(), addChildren(), removeNodes()) of orgchart plugin, we can finish this task easily.
 
-- [I wanna drag & drop the nodes of orgchart](https://dabeng.github.io/OrgChart/drag-drop.html)
+- [I wanna drag & drop the nodes of orgchart](https://dabeng.github.io/orgchartjs/drag-drop.html)
 
 Users are allowed to drag & drop the nodes of orgchart when option "draggable" is assigned to true(**Note**: this feature doesn't work on IE due to its poor support for HTML5 drag & drop API).
 
 Furthermore, users can make use of option dropCriteria to inject their custom limitations on drag & drop. As shown below, we don't want an manager employee to be under a engineer under no circumstance.
 
-- [I want a method that can describe the hierarchy of orgchart](https://dabeng.github.io/OrgChart/get-hierarchy.html)
+- [I want a method that can describe the hierarchy of orgchart](https://dabeng.github.io/orgchartjs/get-hierarchy.html)
 
 That's where getHierarchy() comes in.
 
-- [I want a color-coded chart](https://dabeng.github.io/OrgChart/color-coded.html)
+- [I want a color-coded chart](https://dabeng.github.io/orgchartjs/color-coded.html)
 
 It's a so easy task, we just need to append id or className property to node data.
 
-- [I want a hybrid(horizontal + vertical) chart](https://dabeng.github.io/OrgChart/vertical-level.html)
+- [I want a hybrid(horizontal + vertical) chart](https://dabeng.github.io/orgchartjs/vertical-level.html)
 
 This feature is inspired by the issues([Aligning Children Vertical](https://github.com/dabeng/OrgChart/issues/46), [Hybrid(horizontal + vertical) OrgChart](https://github.com/dabeng/OrgChart/issues/61)). Thank [mfahadi](https://github.com/mfahadi) and [Destructrix](https://github.com/Destructrix) for their constructive suggestions:blush: Special thanks to [tedliang](https://github.com/tedliang) for his wonderful hybrid mode solution.
 
@@ -135,39 +140,39 @@ From now on, users never have to worry about how to align a huge of nodes in one
 
 When combined with `compact`, `verticalLevel` determines the layout from its configured level onward. Direction, depth limits and drag/drop continue to use the actual node hierarchy.
 
-- [I want to collapse some nodes by default](https://dabeng.github.io/OrgChart/default-collapsed.html)
+- [I want to collapse some nodes by default](https://dabeng.github.io/orgchartjs/default-collapsed.html)
 
 No problem. You just need to adjust a little detail of datasource with the help of option "collapse" and className "slide-up".
 
-- [I want to refresh orgchart base on new options or datasource](https://dabeng.github.io/OrgChart/reload-data.html)
+- [I want to refresh orgchart base on new options or datasource](https://dabeng.github.io/orgchartjs/reload-data.html)
 
 It's not a big deal. You just turn to the method init().
 
-- [I want to use complex template to customize the internal structure of every node](https://dabeng.github.io/OrgChart/custom-template.html)
+- [I want to use complex template to customize the internal structure of every node](https://dabeng.github.io/orgchartjs/custom-template.html)
 
 No problem. With the help of ES6 Template literals, we can customize the any complex node structure rather than the common title and content sections.
 
-- [I want to position node in specific level. How can i do that ?](https://dabeng.github.io/OrgChart/level-offset.html)
+- [I want to position node in specific level. How can i do that ?](https://dabeng.github.io/orgchartjs/level-offset.html)
 
 ![level-offset](http://dabeng.github.io/OrgChart/img/level-offset.png)
 
 You need the solution based on new datasource structure with **levelOffset data prop** + callback createNode() + CSS custom properties(variables)
 
-- [I want a orgchart with nodes of different widths](https://dabeng.github.io/OrgChart/nodes-of-different-widths.html)
+- [I want a orgchart with nodes of different widths](https://dabeng.github.io/orgchartjs/nodes-of-different-widths.html)
 
 ![nodes-of-different-widths](http://dabeng.github.io/OrgChart/img/nodes-of-different-widths.png)
 
-- [I want to drag&drop in the hybrid chart](https://dabeng.github.io/OrgChart/drag-drop-hybrid-chart.html)
+- [I want to drag&drop in the hybrid chart](https://dabeng.github.io/orgchartjs/drag-drop-hybrid-chart.html)
 
-- [ I only want specific children of a certain branch of the chart to be displayed as vertical. Is it possible to set VerticalLevel by data?](https://dabeng.github.io/OrgChart/data-prop-hybrid.html)
+- [ I only want specific children of a certain branch of the chart to be displayed as vertical. Is it possible to set VerticalLevel by data?](https://dabeng.github.io/orgchartjs/data-prop-hybrid.html)
 
 ![data-prop-hybrid](http://dabeng.github.io/OrgChart/img/data-prop-hybrid.png)
 
 **hybrid data property** is designed for your use case. Once node data includes a "hybrid" prop with truthy value, its descendant nodes will be arranged vertically.
 
-- [I want to replace built-in icons with Font Awesome icons](https://dabeng.github.io/OrgChart/custom-icons.html)
+- [I want to replace built-in icons with Font Awesome icons](https://dabeng.github.io/orgchartjs/custom-icons.html)
 
-- [ I want to alternate layout if children is too many](https://dabeng.github.io/OrgChart/data-prop-compact.html)
+- [ I want to alternate layout if children is too many](https://dabeng.github.io/orgchartjs/data-prop-compact.html)
 
 ![data-prop-compact](http://dabeng.github.io/OrgChart/img/data-prop-compact.png)
 
@@ -177,7 +182,7 @@ Compact layouts support `draggable`, `visibleLevel`, direction, pan, zoom and mi
 
 Grouped family sources use the configured `nodeId` for every member and the same one-based depth as JSON and UL sources. Compact family children are arranged as household grids. Drag/drop and editing modify the selected member and its descendants, not its surrounding household; family mutations may rebuild rendered nodes. `getHierarchy()` preserves grouped family arrays, and related-node queries include all members with the same chart parent.
 
-- [ I want to visualize genealogy/pedigree/family tree information](https://dabeng.github.io/OrgChart/family-tree.html)
+- [ I want to visualize genealogy/pedigree/family tree information](https://dabeng.github.io/orgchartjs/family-tree.html)
 
 ![family-tree](http://dabeng.github.io/OrgChart/img/family-tree.png)
 
@@ -218,15 +223,15 @@ var datascource = [
 ];
 ```
 
-- [Build the same family tree from flat records](https://dabeng.github.io/OrgChart/family-tree-with-flat-datasource.html)
+- [Build the same family tree from flat records](https://dabeng.github.io/orgchartjs/family-tree-with-flat-datasource.html)
 
 This demo adds `family_id` to each flat record to identify a spouse group, while `parent_id` points to the parent record that owns that group's descendants. Members of a group share the same `parent_id`; root groups use `null`. The page converts these rows into the existing grouped family-tree datasource before creating OrgChart. This conversion is demo-local: `family_id` is not a built-in data property or option, and `parent_id` alone does not encode spouse relationships.
 
-- [I want to add property tags to family tree](https://dabeng.github.io/OrgChart/familytree-custom-properties.html)
+- [I want to add property tags to family tree](https://dabeng.github.io/orgchartjs/familytree-custom-properties.html)
 
 ![familytree-custom-properties](http://dabeng.github.io/OrgChart/img/familytree-custom-properties.png)
 
-- [I want to navigate the orgchart with a minimap](https://dabeng.github.io/OrgChart/minimap.html)
+- [I want to navigate the orgchart with a minimap](https://dabeng.github.io/orgchartjs/minimap.html)
 
 ![minimap](http://dabeng.github.io/OrgChart/img/minimap.png)
 

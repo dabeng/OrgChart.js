@@ -31,50 +31,52 @@
 ## 安裝
 圖表渲染、編輯和節點拖曳均為內建功能，無需額外的樹處理函式庫。只有匯出圖片或 PDF 時才需要載入 `html2canvas`，匯出 PDF 還需載入 `jsPDF`。
 
-在相鄰的應用程式目錄執行 `npm install ../OrgChart.js`。使用打包工具時，以 `import OrgChart from 'orgchart.js'` 載入建構函式，並匯入 `orgchart.js/dist/css/orgchart.css`。
+執行 `npm install @dabeng/orgchartjs` 安裝。使用打包工具時，以 `import OrgChart from '@dabeng/orgchartjs'` 載入建構函式，並匯入 `@dabeng/orgchartjs/dist/css/orgchart.css`。
 
-不使用打包工具時，以 `<link>` 載入 `dist/css/orgchart.css`，再由瀏覽器模組匯入 `./index.mjs`，或以一般指令碼載入 `dist/js/orgchart.js` 並使用 `window.OrgChart`。有 DOM 的 CommonJS 環境亦可使用 `require('orgchart.js')`。
+不使用打包工具時，以 `<link>` 載入 `dist/css/orgchart.css`，再由瀏覽器模組匯入 `./index.mjs`，或以一般指令碼載入 `dist/js/orgchart.js` 並使用 `window.OrgChart`。有 DOM 的 CommonJS 環境亦可使用 `require('@dabeng/orgchartjs')`。
 
 在儲存庫中執行 `npm ci` 安裝相依套件，`npm run addAssets` 準備範例資源，`npm start` 啟動範例。`npm run build` 執行單元、整合、選項相容性及 Cypress 測試，再從原始碼產生發行檔案。瀏覽器測試環境見[英文說明](README.md#development)。
 
-## [gihtub pages實例集合](https://dabeng.github.io/OrgChart/)
+推送與套件版本一致的 `v*` 標籤即可觸發 npm 發佈；執行 `npm run deploy:demo` 可單獨部署範例。首次使用請先完成 [npm 授權與 Pages 設定](README.md#publishing)。
+
+## [GitHub Pages 範例集合](https://dabeng.github.io/orgchartjs/)
 ## [基于嵌套ul的實例集合](https://codepen.io/collection/nWqvzY)
 ## [基于嵌套table的實例集合](https://codepen.io/collection/AWxGVb/) (過時)
 
 ### 天馬行空的需求
-- [我想在500毫秒內渲染10,000個節點](https://dabeng.github.io/OrgChart/10000-nodes.html)
+- [我想在500毫秒內渲染10,000個節點](https://dabeng.github.io/orgchartjs/10000-nodes.html)
 
 ![10000-nodes](http://dabeng.github.io/OrgChart/img/10000-nodes.png)
 
-- [ul數據源](https://dabeng.github.io/OrgChart/ul-datasource.html)(感謝 [Tobyee的好點子:blush:](https://github.com/dabeng/OrgChart/issues/1))
+- [ul數據源](https://dabeng.github.io/orgchartjs/ul-datasource.html)(感謝 [Tobyee的好點子:blush:](https://github.com/dabeng/OrgChart/issues/1))
 
-- [本地數據源](https://dabeng.github.io/OrgChart/local-datasource.html)
+- [本地數據源](https://dabeng.github.io/orgchartjs/local-datasource.html)
 
-- [帶 parent_id 的平面陣列資料來源](https://dabeng.github.io/OrgChart/flat-datasource.html)
+- [帶 parent_id 的平面陣列資料來源](https://dabeng.github.io/orgchartjs/flat-datasource.html)
 
-- [我想平移/縮放組織結構圖，像在地圖應用上那樣](https://dabeng.github.io/OrgChart/pan-zoom.html)
+- [我想平移/縮放組織結構圖，像在地圖應用上那樣](https://dabeng.github.io/orgchartjs/pan-zoom.html)
 
 - 我想以不同的方向布局組織結構圖(感謝 [fvlima 和 badulesia 的好點子 :blush:](https://github.com/dabeng/OrgChart/issues/5))
 
   從上到下 -- 默認的布局方向
 
-  [從下到上](https://dabeng.github.io/OrgChart/bottom2top.html)
+  [從下到上](https://dabeng.github.io/orgchartjs/bottom2top.html)
 
-  [從左到右](https://dabeng.github.io/OrgChart/left2right.html)
+  [從左到右](https://dabeng.github.io/orgchartjs/left2right.html)
 
-  [從右到左](https://dabeng.github.io/OrgChart/right2left.html)
+  [從右到左](https://dabeng.github.io/orgchartjs/right2left.html)
 
-- [我想通過點擊左右兩邊的箭頭來展開/折疊當前節點的左右兩邊單側的兄弟節點](https://dabeng.github.io/OrgChart/toggle-sibs-resp.html)
+- [我想通過點擊左右兩邊的箭頭來展開/折疊當前節點的左右兩邊單側的兄弟節點](https://dabeng.github.io/orgchartjs/toggle-sibs-resp.html)
 
-- [我想通過ajax請求獲得遠程數據源，然後構造組織結構圖](https://dabeng.github.io/OrgChart/ajax-datasource.html)
+- [我想通過ajax請求獲得遠程數據源，然後構造組織結構圖](https://dabeng.github.io/orgchartjs/ajax-datasource.html)
 
-- [我想按需載入數據源，進而渲染不同的組織結構圖](https://dabeng.github.io/OrgChart/ondemand-loading-data.html)
+- [我想按需載入數據源，進而渲染不同的組織結構圖](https://dabeng.github.io/orgchartjs/ondemand-loading-data.html)
 
 ![ondemand-loading-data](http://dabeng.github.io/OrgChart/img/ondemand-loading-data.gif)
 
-- [我想定制組織結構圖中節點內的結構](https://dabeng.github.io/OrgChart/option-createNode.html)
+- [我想定制組織結構圖中節點內的結構](https://dabeng.github.io/orgchartjs/option-createNode.html)
 
-- [我想把組織結構圖導出成一個圖片](https://dabeng.github.io/OrgChart/export-chart.html)
+- [我想把組織結構圖導出成一個圖片](https://dabeng.github.io/orgchartjs/export-chart.html)
 
 這裏使用了第三方的工具[html2canvas](https://github.com/niklasvh/html2canvas).
 
@@ -86,65 +88,65 @@
 
 (3) 此外，如果你想導出成pdf文件, 請先引入[jspdf](https://github.com/MrRio/jsPDF)到項目中，然後設置"exportFileextension"選項爲"pdf"。
 
-- [我想把地理信息集成到組織結構圖裏](https://dabeng.github.io/OrgChart/integrate-map.html)
+- [我想把地理信息集成到組織結構圖裏](https://dabeng.github.io/orgchartjs/integrate-map.html)
 
 這裏，我們需要求助于[OpenLayers](https://github.com/openlayers/ol3)。
 
-- [我想編輯組織結構圖的節點或者某個分支](https://dabeng.github.io/OrgChart/edit-chart.html)
+- [我想編輯組織結構圖的節點或者某個分支](https://dabeng.github.io/orgchartjs/edit-chart.html)
 
 本插件中暴露來若幹方法--addParent(), addSiblings(), addChildren(), removeNodes()，可以幫助開發者很方便的實現上述需求。
 
-- [我想通過拖放的方式來改變組織結構圖的結構](https://dabeng.github.io/OrgChart/drag-drop.html)
+- [我想通過拖放的方式來改變組織結構圖的結構](https://dabeng.github.io/orgchartjs/drag-drop.html)
 
 一旦啓用了"draggable"選項，我們就可以通過拖放來改變組織結構圖的層次結構了。但是注意，這個特性在IE浏覽器上不工作。後續地，我們還可以利用dropCriteria選項，來定制更細致的拖放限制准則。默認情況下，插件只提供了一條限制准則--不能直接把父節點放到它的子節點裏。
 
-- [我希望這個插件能提供給一個方法，調用它返回給我一個結果，該結果能描述出當前組織結構圖的層次結構](https://dabeng.github.io/OrgChart/get-hierarchy.html)
+- [我希望這個插件能提供給一個方法，調用它返回給我一個結果，該結果能描述出當前組織結構圖的層次結構](https://dabeng.github.io/orgchartjs/get-hierarchy.html)
 
 我們有個getHierarchy()方法，專門幹這事。
 
-- [我想渲染一個顔色編碼的組織結構圖](https://dabeng.github.io/OrgChart/color-coded.html)
+- [我想渲染一個顔色編碼的組織結構圖](https://dabeng.github.io/orgchartjs/color-coded.html)
 
 我們只需要把css的樣式與數據源中的id字段或css類字段關聯起來就好。
 
-- [我想構造一個混合布局的（水平方向 + 垂直方向）組織結構圖](https://dabeng.github.io/OrgChart/vertical-level.html)
+- [我想構造一個混合布局的（水平方向 + 垂直方向）組織結構圖](https://dabeng.github.io/orgchartjs/vertical-level.html)
 
 這個特性的靈感來源于這兩個話題的討論--[Aligning Children Vertical](https://github.com/dabeng/OrgChart/issues/46), [Hybrid(horizontal + vertical) OrgChart](https://github.com/dabeng/OrgChart/issues/61)。感謝[mfahadi](https://github.com/mfahadi)和[Destructrix](https://github.com/Destructrix)建設性的討論:blush:尤其感謝[tedliang](https://github.com/tedliang)提供了非常棒的混合布局的解決方案。
 
 與 `compact` 同時設定時，`verticalLevel` 從指定層級開始決定版面配置。方向、層級限制和拖放仍按照實際的父子關係處理。
 
-- [我想在組織結構圖初始化時，就默認折疊掉若幹節點（不限時這些節點的子節點）](https://dabeng.github.io/OrgChart/default-collapsed.html)
+- [我想在組織結構圖初始化時，就默認折疊掉若幹節點（不限時這些節點的子節點）](https://dabeng.github.io/orgchartjs/default-collapsed.html)
 
 這個好辦。在數據源中，給父節點追加`'collapsed': true`，給子節點追加`'className': 'slide-up'`。
 
-- [基于初始的數據源和options實例化組織結構圖之後，如果我還想變更某些option或者改動原始的數據源，然後讓組織結構圖基于這些變更刷新](https://dabeng.github.io/OrgChart/reload-data.html)
+- [基于初始的數據源和options實例化組織結構圖之後，如果我還想變更某些option或者改動原始的數據源，然後讓組織結構圖基于這些變更刷新](https://dabeng.github.io/orgchartjs/reload-data.html)
 
 我們暴露了init()方法幫你完成上述任務，把新的option傳到init()方法裏就好了。
 
-- [我想自己定制節點的內部結構，而非只是”名字和職位“的簡單構成](https://dabeng.github.io/OrgChart/custom-template.html)
+- [我想自己定制節點的內部結構，而非只是”名字和職位“的簡單構成](https://dabeng.github.io/orgchartjs/custom-template.html)
 
 沒問題，我們推薦使用ES6的模版字符串。
 
-- [我想將節點安置在特定的層級。 咋做 ?](https://dabeng.github.io/OrgChart/level-offset.html)
+- [我想將節點安置在特定的層級。 咋做 ?](https://dabeng.github.io/orgchartjs/level-offset.html)
 
 ![level-offset](http://dabeng.github.io/OrgChart/img/level-offset.png)
 
 你需要的是一個復合的解決方案： **levelOffset data prop** + callback createNode() + CSS custom properties(variables)
 
-- [我想構造一個組織結構圖，每個節點寬度都可以不同的](https://dabeng.github.io/OrgChart/nodes-of-different-widths.html)
+- [我想構造一個組織結構圖，每個節點寬度都可以不同的](https://dabeng.github.io/orgchartjs/nodes-of-different-widths.html)
 
 ![nodes-of-different-widths](http://dabeng.github.io/OrgChart/img/nodes-of-different-widths.png)
 
-- [我想在混合布局中實現拖/放功能](https://dabeng.github.io/OrgChart/drag-drop-hybrid-chart.html)
+- [我想在混合布局中實現拖/放功能](https://dabeng.github.io/orgchartjs/drag-drop-hybrid-chart.html)
 
-- [我想指定從某一分支開始，其下所有子節點都以垂直樣式顯示](https://dabeng.github.io/OrgChart/data-prop-hybrid.html)
+- [我想指定從某一分支開始，其下所有子節點都以垂直樣式顯示](https://dabeng.github.io/orgchartjs/data-prop-hybrid.html)
 
 ![data-prop-hybrid](http://dabeng.github.io/OrgChart/img/data-prop-hybrid.png)
 
 **hybrid data property** 就派上用場了。 在數據源的某個節點中提供"hybrid"屬性，那麽它的所有後代節點都會垂直布局。
 
-- [我想用Font Awesome圖標代替內置的圖標](https://dabeng.github.io/OrgChart/custom-icons.html)
+- [我想用Font Awesome圖標代替內置的圖標](https://dabeng.github.io/orgchartjs/custom-icons.html)
 
-- [子節點眾多的時候，我想以一種壓縮起來的展示方式盡可能節省空間](https://dabeng.github.io/OrgChart/data-prop-compact.html)
+- [子節點眾多的時候，我想以一種壓縮起來的展示方式盡可能節省空間](https://dabeng.github.io/orgchartjs/data-prop-compact.html)
 
 ![data-prop-compact](http://dabeng.github.io/OrgChart/img/data-prop-compact.png)
 
@@ -154,7 +156,7 @@
 
 家譜分組資料中的每個成員都使用設定的 `nodeId`，層級與 JSON、UL 資料一樣從第 1 層起算。緊湊家譜的子節點按家庭分組排列成網格。拖放和編輯只修改選取成員及其後代，不會誤移動整個家庭；家譜修改可能重建節點元素。`getHierarchy()` 會保留家譜分組陣列，關聯節點查詢包含同一圖表父級下的全部成員。
 
-- [我想構造族譜，家譜，宗譜的關系圖](https://dabeng.github.io/OrgChart/family-tree.html)
+- [我想構造族譜，家譜，宗譜的關系圖](https://dabeng.github.io/orgchartjs/family-tree.html)
 
 ![family-tree](http://dabeng.github.io/OrgChart/img/family-tree.png)
 
@@ -196,15 +198,15 @@ var datascource = [
 ];
 ```
 
-- [使用平面記錄建立相同的家譜](https://dabeng.github.io/OrgChart/family-tree-with-flat-datasource.html)
+- [使用平面記錄建立相同的家譜](https://dabeng.github.io/orgchartjs/family-tree-with-flat-datasource.html)
 
 此範例在每筆平面記錄中增加 `family_id` 來識別配偶組，`parent_id` 指向承接該組的父輩成員記錄。同組成員使用相同的 `parent_id`，根組設為 `null`。頁面在建立 OrgChart 前，將這些記錄轉換為既有的家譜分組資料來源。轉換僅在 demo 中實作：`family_id` 不是元件的內建資料屬性或選項，僅靠 `parent_id` 無法表達配偶關係。
 
-- [我想往族譜裏追加一些自定義的標識](https://dabeng.github.io/OrgChart/familytree-custom-properties.html)
+- [我想往族譜裏追加一些自定義的標識](https://dabeng.github.io/orgchartjs/familytree-custom-properties.html)
 
 ![familytree-custom-properties](http://dabeng.github.io/OrgChart/img/familytree-custom-properties.png)
 
-- [我想通過小地圖導航組織結構圖](https://dabeng.github.io/OrgChart/minimap.html)
+- [我想通過小地圖導航組織結構圖](https://dabeng.github.io/orgchartjs/minimap.html)
 
 ![minimap](http://dabeng.github.io/OrgChart/img/minimap.png)
 

@@ -5,8 +5,8 @@ import installDOM from 'jsdom-global';
 
 test('ESM and CommonJS expose the same working release', async (context) => {
   context.after(installDOM('<main></main>'));
-  const { default: OrgChart } = await import('orgchart.js');
-  assert.equal(OrgChart, createRequire(import.meta.url)('orgchart.js'));
+  const { default: OrgChart } = await import('@dabeng/orgchartjs');
+  assert.equal(OrgChart, createRequire(import.meta.url)('@dabeng/orgchartjs'));
 
   const container = document.querySelector('main');
   const chart = new OrgChart(container, {
