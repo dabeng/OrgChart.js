@@ -220,8 +220,8 @@ function exerciseCase(page, testCase) {
 describe('Demo inventory', () => {
   it('covers exactly the chart pages linked by the demo index', () => {
     cy.visit('demo/index.html');
-    cy.get('a[href$=".html"]').should(($links) => {
-      const linked = [...new Set(Array.from($links, (link) => link.getAttribute('href')))];
+    cy.get('nav a[data-id]').should(($links) => {
+      const linked = [...new Set(Array.from($links, (link) => link.dataset.id + '.html'))];
       expect(linked.sort()).to.deep.equal(allPages);
     });
   });

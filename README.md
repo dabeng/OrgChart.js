@@ -54,6 +54,8 @@ Use Node.js 24.15 or newer in the 24.x line and run `npm ci`. For the browser su
 - **Demos:** Run `npm run deploy:demo` with Git push access to `dabeng/orgchartjs`. It publishes the contents of `demo/` to that repository's `gh-pages` branch. To serve `/orgchartjs/` while keeping the source repository named `OrgChart.js`, create `dabeng/orgchartjs` as a separate public Pages repository. After the first deployment, select **Settings > Pages > Deploy from a branch > gh-pages > / (root)** in the target repository.
 
 ## [Demos on GitHub Pages](https://dabeng.github.io/orgchartjs/)
+
+The demo explorer has a searchable directory, an interactive preview, and the original source for each example. Select **Open demo** to use an example independently; the URL hash links directly to the selected example.
 ## [Demos based on nested ul](https://codepen.io/collection/xKmPeK)
 ## [Demos based on nested table](https://codepen.io/collection/AWxGVb/) (obsolete)
 
