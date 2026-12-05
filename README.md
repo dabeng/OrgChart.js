@@ -1,4 +1,4 @@
-![OrgChart](http://dabeng.github.io/OrgChart/img/cover.png)
+![OrgChart](./cover.jpg)
 
 # OrgChart.js
 
