@@ -16,34 +16,43 @@ const categories = {
 };
 
 document.body.innerHTML = `
+  <header class="toolbar">
+    <button id="menu" type="button" aria-controls="sidebar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path class="chevron" d="m16 9-3 3 3 3"/>
+      </svg>
+    </button>
+    <img src="img/logo.png" width="30" height="30" alt="">
+    <div class="site-brand">
+      <h1 id="site-title"></h1>
+      <span class="tech-stack">Vanilla JS</span>
+    </div>
+    <a id="repository" href="https://github.com/dabeng/OrgChart.js" target="_blank" rel="noreferrer">GitHub</a>
+  </header>
   <div class="explorer">
     <aside class="sidebar" id="sidebar">
-      <div class="brand"><strong>OrgChart</strong><span>Demo explorer</span></div>
-      <label class="search-label" for="demo-search">Search examples</label>
-      <input id="demo-search" type="search" placeholder="Search examples">
+      <label class="search-field">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input id="demo-search" type="search" aria-label="Search examples" placeholder="Search within ${entries.length} demos">
+      </label>
       <nav aria-label="Examples"></nav>
     </aside>
     <main class="content">
-      <header class="toolbar">
-        <button id="menu" type="button" aria-controls="sidebar" aria-expanded="true">Demos</button>
-        <span>Examples / <span id="breadcrumb"></span></span>
-        <a id="open-demo" target="_blank" rel="noopener">Open demo ↗</a>
-      </header>
       <div class="page">
-        <h1 id="demo-title"></h1>
+        <h2 id="demo-title"></h2>
         <p id="description" class="description"></p>
         <section class="panel preview-panel" aria-label="Live demo">
-          <div class="panel-heading"><h2>Live demo</h2><span>Interactive example</span></div>
           <iframe id="preview" title="Demo preview"></iframe>
         </section>
         <section class="panel source-panel" aria-label="Example source code">
-          <div class="panel-heading"><div><h2>Source code</h2><span id="source-name"></span></div>
+          <div class="panel-heading"><div><h3>Source code</h3><span id="source-name"></span></div>
             <button type="button" id="copy">Copy code</button></div>
-          <div class="source-tabs" aria-label="Source files">
+          <div class="source-tabs" aria-label="Source files" hidden>
             <button type="button" id="example-source" aria-pressed="true">Example</button>
             <button type="button" id="adapter-source" aria-pressed="false" hidden>Framework adapter</button>
           </div>
-          <p class="source-hint">The example contains the markup, configuration and interaction code used in the preview.</p>
           <p id="source-status" role="status"></p>
           <pre tabindex="0"><code id="source"></code></pre>
         </section>
@@ -51,13 +60,12 @@ document.body.innerHTML = `
     </main>
   </div>`;
 
+document.querySelector('#site-title').textContent = document.title;
 const nav = document.querySelector('nav');
 const search = document.querySelector('#demo-search');
 const title = document.querySelector('#demo-title');
-const breadcrumb = document.querySelector('#breadcrumb');
 const description = document.querySelector('#description');
 let preview = document.querySelector('#preview');
-const openDemo = document.querySelector('#open-demo');
 const source = document.querySelector('#source');
 const sourceName = document.querySelector('#source-name');
 const status = document.querySelector('#source-status');
@@ -68,11 +76,12 @@ if (document.body.dataset.home) {
   const home = document.createElement('a');
   home.href = document.body.dataset.home;
   home.textContent = 'Framework example';
-  document.querySelector('.toolbar').insertBefore(home, openDemo);
+  document.querySelector('#repository').before(home);
 }
 const exampleSource = document.querySelector('#example-source');
 const adapterSource = document.querySelector('#adapter-source');
 adapterSource.hidden = !document.body.dataset.adapter;
+adapterSource.parentElement.hidden = adapterSource.hidden;
 const assigned = new Set(Object.values(categories).flat());
 categories.Other = entries.filter(entry => !assigned.has(entry.id)).map(entry => entry.id);
 
@@ -104,9 +113,22 @@ search.addEventListener('input', () => {
   }
 });
 
-menu.addEventListener('click', () => {
-  sidebar.classList.toggle('collapsed');
-  menu.setAttribute('aria-expanded', String(!sidebar.classList.contains('collapsed')));
+const narrowScreen = window.matchMedia('(max-width: 720px)');
+function setSidebarOpen(open) {
+  if (!open && sidebar.contains(document.activeElement)) menu.focus();
+  sidebar.hidden = !open;
+  menu.setAttribute('aria-expanded', String(open));
+  menu.title = open ? 'Collapse demos' : 'Expand demos';
+  menu.setAttribute('aria-label', menu.title);
+}
+setSidebarOpen(!narrowScreen.matches);
+narrowScreen.addEventListener('change', () => setSidebarOpen(!narrowScreen.matches));
+menu.addEventListener('click', () => setSidebarOpen(sidebar.hidden));
+nav.addEventListener('click', event => {
+  if (narrowScreen.matches && event.target.closest('a') && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) setSidebarOpen(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && narrowScreen.matches && !sidebar.hidden) setSidebarOpen(false);
 });
 
 let request;
@@ -167,7 +189,6 @@ async function showDemo() {
     else link.removeAttribute('aria-current');
   }
   title.textContent = entry.label;
-  breadcrumb.textContent = entry.label;
   description.textContent = 'Loading example description…';
   const filename = `${entry.id}.html`;
   currentFilename = filename;
@@ -177,10 +198,20 @@ async function showDemo() {
   const nextPreview = document.createElement('iframe');
   nextPreview.id = 'preview';
   nextPreview.title = `${entry.label} demo`;
+  nextPreview.addEventListener('load', () => {
+    const notes = nextPreview.contentDocument?.querySelector('.demo-notes');
+    if (!notes) return;
+    notes.querySelector('h1')?.remove();
+    const summary = notes.querySelector('p');
+    if (summary) {
+      for (const output of summary.querySelectorAll('output')) summary.before(output);
+      summary.remove();
+    }
+    if (!notes.children.length) notes.hidden = true;
+  }, { once: true });
   nextPreview.src = filename;
   preview.replaceWith(nextPreview);
   preview = nextPreview;
-  openDemo.href = filename;
   try {
     const sourcePath = document.body.dataset.sourceRoot
       ? `${document.body.dataset.sourceRoot}${filename}.txt`
@@ -190,7 +221,9 @@ async function showDemo() {
     const code = await response.text();
     if (signal.aborted) return;
     const parsed = new DOMParser().parseFromString(code, 'text/html');
-    description.textContent = parsed.querySelector('.demo-notes p')?.textContent.trim() || entry.label;
+    const summary = parsed.querySelector('.demo-notes p');
+    for (const output of summary?.querySelectorAll('output') ?? []) output.remove();
+    description.textContent = summary?.textContent.trim() || entry.label;
     exampleCode = code;
     if (sourceSelection === 'example') {
       source.textContent = code;

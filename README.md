@@ -55,7 +55,7 @@ Use Node.js 24.15 or newer in the 24.x line and run `npm ci`. For the browser su
 
 ## [Demos on GitHub Pages](https://dabeng.github.io/orgchartjs/)
 
-The demo explorer has a searchable directory, an interactive preview, and the original source for each example. Select **Open demo** to use an example independently; the URL hash links directly to the selected example.
+The demo explorer has a searchable directory, an interactive preview, and the original source for each example. The example title and summary appear above the preview instead of being repeated inside it. The sidebar search placeholder includes the total number of examples. The header identifies the implementation as **Vanilla JS** and uses a 64-pixel logo on desktop and a compact 30-pixel logo on narrow screens. A green bar marks the selected example in the directory. Use the button at the left of the header to collapse or expand the directory. On narrow screens the directory starts closed and closes after you choose an example. The URL hash links directly to the selected example.
 ## [Demos based on nested ul](https://codepen.io/collection/xKmPeK)
 ## [Demos based on nested table](https://codepen.io/collection/AWxGVb/) (obsolete)
 
