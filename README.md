@@ -5,10 +5,10 @@
 [简体中文](README.zh-cn.md) | [繁體中文](README.zh-tw.md) | [Local demos](demo/index.html)
 
 This native JavaScript library follows [OrgChart 8.0.0, revision 9a4d91d](https://github.com/dabeng/OrgChart/tree/9a4d91d261372f926658dbb17624ffe350992e0e). It uses the same DOM implementation, CSS, options, methods and English demos. Neither TypeScript nor jQuery is required.
-# [Web Components Version](http://github.com/dabeng/OrgChart-Webcomponents)
-# [Vue.js Version](https://github.com/dabeng/vue-orgchart)
-# [Angular Version](https://github.com/dabeng/ng-orgchart)
-# [React Version](https://github.com/dabeng/react-orgchart)
+# [Web Components Version](https://dabeng.github.io/webcomponents-orgchart/)
+# [Vue.js Version](https://dabeng.github.io/vue-orgchart/)
+# [Angular Version](https://dabeng.github.io/angular-orgchart/)
+# [React Version](https://dabeng.github.io/react-orgchart/)
 
 ## Foreword
 First of all, thanks a lot for [wesnolte](https://github.com/wesnolte)'s great work:blush: -- [jOrgChart](https://github.com/wesnolte/jOrgChart). The thought that using nested tables to build out the tree-like organization chart is amazing. This idea is more simple and direct than its counterparts based on svg
@@ -50,7 +50,7 @@ Use Node.js 24.15 or newer in the 24.x line and run `npm ci`. For the browser su
 
 ### Publishing
 
-- **npm:** Configure a GitHub Actions trusted publisher for `@dabeng/orgchartjs` on npm, using the source repository and workflow filename `publish.yaml`. If the package does not exist and you cannot configure its publisher yet, run `npm run build` and `npm publish --access public` once as the scope owner. For subsequent releases, run `npm version patch` (or `minor` / `major`), then `git push --follow-tags origin HEAD`. A tag such as `v2.0.1` must match the package version; CI builds, tests and publishes it without an npm token.
+- **npm:** Configure a GitHub Actions trusted publisher for `@dabeng/orgchartjs` on npm, using the source repository and workflow filename `publish.yaml`. If the package does not exist and you cannot configure its publisher yet, run `npm run build` and `npm publish --access public` once as the scope owner. For subsequent releases, run `npm version patch` (or `minor` / `major`), then `git push --follow-tags origin HEAD`. A tag such as `v8.0.1` must match the package version; CI builds, tests and publishes it without an npm token.
 - **Demos:** Run `npm run deploy:demo` with Git push access to `dabeng/orgchartjs`. It publishes the contents of `demo/` to that repository's `gh-pages` branch. To serve `/orgchartjs/` while keeping the source repository named `OrgChart.js`, create `dabeng/orgchartjs` as a separate public Pages repository. After the first deployment, select **Settings > Pages > Deploy from a branch > gh-pages > / (root)** in the target repository.
 
 ## [Demos on GitHub Pages](https://dabeng.github.io/orgchartjs/)
