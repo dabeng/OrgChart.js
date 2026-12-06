@@ -2,11 +2,11 @@
 
 # orgchartjs
 
-[简体中文](./README.zh-cn.md) · [繁體中文](./README.zh-tw.md) · [API](#usage) · [Live demos](https://dabeng.github.io/orgchartjs/) · [Local demos](./demo/index.html)
+[简体中文](./README.zh-cn.md) | [繁體中文](./README.zh-tw.md) | [Demos](https://dabeng.github.io/orgchartjs/)
 
-This native JavaScript library follows [OrgChart 8.0.0, revision 9a4d91d](https://github.com/dabeng/OrgChart/tree/9a4d91d261372f926658dbb17624ffe350992e0e). It uses the same DOM implementation, CSS, options, methods and English demos. Neither TypeScript nor jQuery is required.
+orgchartjs is the vanilla JavaScript version of OrgChart 8.0.0, which is written in TypeScript. It uses the same DOM implementation, CSS, options, methods and English demos. Neither TypeScript nor jQuery is required.
 
-**Other versions:** [Web Components](https://dabeng.github.io/webcomponents-orgchart/) · [Vue.js](https://dabeng.github.io/vue-orgchart/) · [Angular](https://dabeng.github.io/angular-orgchart/) · [React](https://dabeng.github.io/react-orgchart/)
+**Other versions:** [Web Components](https://dabeng.github.io/webcomponents-orgchart/) · [Vue.js](https://dabeng.github.io/vue-orgchart/) · [Angular](https://dabeng.github.io/angular-orgchart/) · [React](https://dabeng.github.io/react-orgchart/) · [OrgChart (TypeScript)](https://github.com/dabeng/OrgChart)
 
 ## Contents
 
