@@ -27,7 +27,7 @@ document.body.innerHTML = `
       <h1 id="site-title"></h1>
       <span class="tech-stack">Vanilla JS</span>
     </div>
-    <a id="repository" href="https://github.com/dabeng/OrgChart.js" target="_blank" rel="noreferrer">GitHub</a>
+    <a id="repository" href="https://github.com/dabeng/orgchartjs" target="_blank" rel="noreferrer">GitHub</a>
   </header>
   <div class="explorer">
     <aside class="sidebar" id="sidebar">

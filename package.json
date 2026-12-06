@@ -35,7 +35,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dabeng/OrgChart.js.git"
+    "url": "git+https://github.com/dabeng/orgchartjs.git"
   },
   "keywords": [
     "dom",
@@ -49,9 +49,9 @@
   "author": "dabeng <xinguan413@163.com>",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/dabeng/OrgChart.js/issues"
+    "url": "https://github.com/dabeng/orgchartjs/issues"
   },
-  "homepage": "https://github.com/dabeng/OrgChart.js#readme",
+  "homepage": "https://github.com/dabeng/orgchartjs#readme",
   "dependencies": {
     "html2canvas": "^1.4.1",
     "jspdf": "^4.2.1"

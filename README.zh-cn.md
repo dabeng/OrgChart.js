@@ -1,6 +1,6 @@
 ![OrgChart](./cover.jpg)
 
-# OrgChart.js
+# orgchartjs
 
 [繁體中文](README.zh-tw.md) | [English](README.md) | [本地示例](demo/index.html)
 
