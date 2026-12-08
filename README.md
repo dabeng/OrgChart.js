@@ -1,8 +1,8 @@
 ![OrgChart](./cover.jpg)
 
-# orgchartjs
+# [orgchartjs](https://dabeng.github.io/orgchartjs/)
 
-[简体中文](./README.zh-cn.md) | [繁體中文](./README.zh-tw.md) | [Demos](https://dabeng.github.io/orgchartjs/)
+[Demos](https://dabeng.github.io/orgchartjs/) | [简体中文](./README.zh-cn.md) | [繁體中文](./README.zh-tw.md)
 
 orgchartjs is the vanilla JavaScript version of OrgChart 8.0.0, which is written in TypeScript. It uses the same DOM implementation, CSS, options, methods and English demos. Neither TypeScript nor jQuery is required.
 
@@ -45,17 +45,6 @@ Without a bundler, link `dist/css/orgchart.css` and either import `./index.mjs` 
 ### Development
 
 Use Node.js 24.15 or newer in the 24.x line and run `npm ci`. For the browser suites, install Chrome and the test browsers (`npx puppeteer browsers install chrome` and `npx cypress install`). `npm run addAssets` prepares the local demos; `npm start` serves them. `npm run build` runs the unit, integration, option compatibility and Cypress suites and rebuilds `dist` from `src`.
-
-### Publishing
-
-- **npm:** Configure a GitHub Actions trusted publisher for `@dabeng/orgchartjs` on npm, using the source repository and workflow filename `publish.yaml`. If the package does not exist and you cannot configure its publisher yet, run `npm run build` and `npm publish --access public` once as the scope owner. For subsequent releases, run `npm version patch` (or `minor` / `major`), then `git push --follow-tags origin HEAD`. A tag such as `v8.0.1` must match the package version; CI builds, tests and publishes it without an npm token.
-- **Demos:** Run `npm run deploy:demo` with Git push access to `dabeng/orgchartjs`. It publishes the contents of `demo/` to the source repository's `gh-pages` branch. After the first deployment, select **Settings > Pages > Deploy from a branch > gh-pages > / (root)** in that repository.
-
-## [Demos on GitHub Pages](https://dabeng.github.io/orgchartjs/)
-
-The demo explorer has a searchable directory, an interactive preview, and the original source for each example. The example title and summary appear above the preview instead of being repeated inside it. The sidebar search placeholder includes the total number of examples. The header identifies the implementation as **Vanilla JS** and uses a 64-pixel logo on desktop and a compact 30-pixel logo on narrow screens. A green bar marks the selected example in the directory. Use the button at the left of the header to collapse or expand the directory. On narrow screens the directory starts closed and closes after you choose an example. The URL hash links directly to the selected example.
-## [Demos based on nested ul](https://codepen.io/collection/xKmPeK)
-## [Demos based on nested table](https://codepen.io/collection/AWxGVb/) (obsolete)
 
 ### online demos
 - [I want to render 10,000 nodes within 500 milliseconds](https://dabeng.github.io/orgchartjs/10000-nodes.html)

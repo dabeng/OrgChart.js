@@ -1,8 +1,8 @@
 ![OrgChart](./cover.jpg)
 
-# orgchartjs
+# [orgchartjs](https://dabeng.github.io/orgchartjs/)
 
-[繁體中文](README.zh-tw.md) | [English](README.md) | [在线示例](https://dabeng.github.io/orgchartjs/)
+[在线示例](https://dabeng.github.io/orgchartjs/) | [繁體中文](README.zh-tw.md) | [English](README.md)
 
 以 OrgChart 8.0.0 为基准，复用其原生 DOM 实现、样式、选项、方法及英文示例，不需要 TypeScript 或 jQuery。
 
@@ -43,12 +43,6 @@ const chart = new OrgChart(document.querySelector('#chart-container'), {
 不使用打包工具时，用 `<link>` 加载 `dist/css/orgchart.css`，再用浏览器模块导入 `./index.mjs`，或用普通脚本加载 `dist/js/orgchart.js` 并访问 `window.OrgChart`。有 DOM 的 CommonJS 环境可以使用 `require('@dabeng/orgchartjs')`。
 
 在仓库中运行 `npm ci` 安装依赖，`npm run addAssets` 准备示例资源，`npm start` 启动示例。`npm run build` 运行单元、集成、选项兼容性及 Cypress 测试，并从源码生成发行文件。浏览器测试环境见[英文说明](README.md#development)。
-
-推送与包版本一致的 `v*` 标签即可触发 npm 发布；运行 `npm run deploy:demo` 可单独部署示例。首次使用请先完成 [npm 授权与 Pages 设置](README.md#publishing)。
-
-## [GitHub Pages 示例集合](https://dabeng.github.io/orgchartjs/)
-## [基于嵌套ul的实例集合](https://codepen.io/collection/nWqvzY)
-## [基于嵌套table的实例集合](https://codepen.io/collection/AWxGVb/) (过时)
 
 ### 天马行空的需求
 - [我想在500毫秒内渲染10,000个节点](https://dabeng.github.io/orgchartjs/10000-nodes.html)
