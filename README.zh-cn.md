@@ -1,8 +1,8 @@
 ![OrgChart](./cover.jpg)
 
-# [orgchartjs](https://dabeng.github.io/orgchartjs/)
+# orgchartjs
 
-[在线示例](https://dabeng.github.io/orgchartjs/) | [繁體中文](README.zh-tw.md) | [English](README.md)
+[繁體中文](README.zh-tw.md) | [English](README.md)
 
 以 OrgChart 8.0.0 为基准，复用其原生 DOM 实现、样式、选项、方法及英文示例，不需要 TypeScript 或 jQuery。
 
@@ -42,42 +42,57 @@ const chart = new OrgChart(document.querySelector('#chart-container'), {
 
 不使用打包工具时，用 `<link>` 加载 `dist/css/orgchart.css`，再用浏览器模块导入 `./index.mjs`，或用普通脚本加载 `dist/js/orgchart.js` 并访问 `window.OrgChart`。有 DOM 的 CommonJS 环境可以使用 `require('@dabeng/orgchartjs')`。
 
-在仓库中运行 `npm ci` 安装依赖，`npm run addAssets` 准备示例资源，`npm start` 启动示例。`npm run build` 运行单元、集成、选项兼容性及 Cypress 测试，并从源码生成发行文件。浏览器测试环境见[英文说明](README.md#development)。
+## 开发
 
-### 天马行空的需求
-- [我想在500毫秒内渲染10,000个节点](https://dabeng.github.io/orgchartjs/10000-nodes.html)
+使用 Node.js 24.x（24.15 或更高版本），在仓库根目录运行 `npm ci` 安装依赖。构建时会运行浏览器测试：请为 Cypress 安装 Chrome；如果 npm 跳过了浏览器下载，请分别运行 `npx puppeteer browsers install chrome` 和 `npx cypress install`。Cypress 默认使用 Chrome，运行完整端到端测试时，可通过 `CYPRESS_BROWSER` 指定其他已安装且受支持的浏览器。
+
+运行 `npm start` 会先测试并构建项目，再启动本地示例站点，默认地址为 [http://localhost:3000/](http://localhost:3000/)。在侧栏搜索并选择示例，即可查看交互预览和源码；复制当前网址就能直接分享该示例。窄屏上可通过菜单按钮打开侧栏，选中示例后侧栏会自动收起。
+
+| 命令 | 测试范围 |
+| --- | --- |
+| `npm run unit-tests` | 验证 OrgChart 方法，以及 Cypress 失败时测试命令能否正确报错 |
+| `npm run integration-tests` | 先运行单元测试，再验证图表初始化、层级编辑和选项变更 |
+| `npm run compatibility-tests` | 验证选项组合、真实浏览器中的布局以及 PNG/PDF 导出 |
+| `npm run e2e-tests` | 先运行单元和集成测试，再对示例页面运行全部 Cypress 用例 |
+| `npm test` | 运行以上四类测试；任一测试失败，命令即失败 |
+
+要单独运行一个 Cypress 用例文件，先用 `npm run addAssets` 准备示例资源，再运行 `npx cypress run --browser chrome --spec test/cypress/e2e/local-datasource.cy.js`。要从 `src` 重新生成 `dist` 中的 JavaScript 和 CSS，运行 `npm run build`。
+
+## [在线示例](https://dabeng.github.io/orgchartjs/)
+
+- [我想在500毫秒内渲染10,000个节点](https://dabeng.github.io/orgchartjs/#10000-nodes)
 
 ![10000-nodes](http://dabeng.github.io/OrgChart/img/10000-nodes.png)
 
-- [ul数据源](https://dabeng.github.io/orgchartjs/ul-datasource.html)(感谢 [Tobyee的好点子 :blush:](https://github.com/dabeng/OrgChart/issues/1))
+- [ul数据源](https://dabeng.github.io/orgchartjs/#ul-datasource)(感谢 [Tobyee的好点子 :blush:](https://github.com/dabeng/OrgChart/issues/1))
 
-- [本地数据源](https://dabeng.github.io/orgchartjs/local-datasource.html)
+- [本地数据源](https://dabeng.github.io/orgchartjs/#local-datasource)
 
-- [带 parent_id 的平面数组数据源](https://dabeng.github.io/orgchartjs/flat-datasource.html)
+- [带 parent_id 的平面数组数据源](https://dabeng.github.io/orgchartjs/#flat-datasource)
 
-- [我想平移/缩放组织结构图，像在地图应用上那样](https://dabeng.github.io/orgchartjs/pan-zoom.html)
+- [我想平移/缩放组织结构图，像在地图应用上那样](https://dabeng.github.io/orgchartjs/#pan-zoom)
 
 - 我想以不同的方向布局组织结构图(感谢 [fvlima 和 badulesia 的好点子 :blush:](https://github.com/dabeng/OrgChart/issues/5))
 
   从上到下 -- 默认的布局方向
 
-  [从下到上](https://dabeng.github.io/orgchartjs/bottom2top.html)
+  [从下到上](https://dabeng.github.io/orgchartjs/#bottom2top)
 
-  [从左到右](https://dabeng.github.io/orgchartjs/left2right.html)
+  [从左到右](https://dabeng.github.io/orgchartjs/#left2right)
 
-  [从右到左](https://dabeng.github.io/orgchartjs/right2left.html)
+  [从右到左](https://dabeng.github.io/orgchartjs/#right2left)
 
-- [我想通过点击左右两边的箭头来展开/折叠当前节点的左右两边单侧的兄弟节点](https://dabeng.github.io/orgchartjs/toggle-sibs-resp.html)
+- [我想通过点击左右两边的箭头来展开/折叠当前节点的左右两边单侧的兄弟节点](https://dabeng.github.io/orgchartjs/#toggle-sibs-resp)
 
-- [我想通过ajax请求获得远程数据源，然后构造组织结构图](https://dabeng.github.io/orgchartjs/ajax-datasource.html)
+- [我想通过ajax请求获得远程数据源，然后构造组织结构图](https://dabeng.github.io/orgchartjs/#ajax-datasource)
 
-- [我想按需载入数据源，进而渲染不同的组织结构图](https://dabeng.github.io/orgchartjs/ondemand-loading-data.html)
+- [我想按需载入数据源，进而渲染不同的组织结构图](https://dabeng.github.io/orgchartjs/#ondemand-loading-data)
   
 ![ondemand-loading-data](http://dabeng.github.io/OrgChart/img/ondemand-loading-data.gif)
 
-- [我想定制组织结构图中节点内的结构](https://dabeng.github.io/orgchartjs/option-createNode.html)
+- [我想定制组织结构图中节点内的结构](https://dabeng.github.io/orgchartjs/#option-createNode)
 
-- [我想把组织结构图导出成一个图片](https://dabeng.github.io/orgchartjs/export-chart.html)
+- [我想把组织结构图导出成一个图片](https://dabeng.github.io/orgchartjs/#export-chart)
 
 这里使用了第三方的工具[html2canvas](https://github.com/niklasvh/html2canvas).
 
@@ -89,65 +104,65 @@ const chart = new OrgChart(document.querySelector('#chart-container'), {
 
 (3) 此外，如果你想导出成pdf文件, 请先引入[jspdf](https://github.com/MrRio/jsPDF)到项目中，然后设置"exportFileextension"选项为"pdf"。
 
-- [我想把地理信息集成到组织结构图里](https://dabeng.github.io/orgchartjs/integrate-map.html)
+- [我想把地理信息集成到组织结构图里](https://dabeng.github.io/orgchartjs/#integrate-map)
 
 这里，我们需要求助于[OpenLayers](https://github.com/openlayers/ol3)。
 
-- [我想编辑组织结构图的节点或者某个分支](https://dabeng.github.io/orgchartjs/edit-chart.html)
+- [我想编辑组织结构图的节点或者某个分支](https://dabeng.github.io/orgchartjs/#edit-chart)
 
 本插件中暴露来若干方法--addParent(), addSiblings(), addChildren(), removeNodes()，可以帮助开发者很方便的实现上述需求。
 
-- [我想通过拖放的方式来改变组织结构图的结构](https://dabeng.github.io/orgchartjs/drag-drop.html)
+- [我想通过拖放的方式来改变组织结构图的结构](https://dabeng.github.io/orgchartjs/#drag-drop)
 
 一旦启用了"draggable"选项，我们就可以通过拖放来改变组织结构图的层次结构了。但是注意，这个特性在IE浏览器上不工作。后续地，我们还可以利用dropCriteria选项，来定制更细致的拖放限制准则。默认情况下，插件只提供了一条限制准则--不能直接把父节点放到它的子节点里。
 
-- [我希望这个插件能提供给一个方法，调用它返回给我一个结果，该结果能描述出当前组织结构图的层次结构](https://dabeng.github.io/orgchartjs/get-hierarchy.html)
+- [我希望这个插件能提供给一个方法，调用它返回给我一个结果，该结果能描述出当前组织结构图的层次结构](https://dabeng.github.io/orgchartjs/#get-hierarchy)
 
 我们有个getHierarchy()方法，专门干这事。
 
-- [我想渲染一个颜色编码的组织结构图](https://dabeng.github.io/orgchartjs/color-coded.html)
+- [我想渲染一个颜色编码的组织结构图](https://dabeng.github.io/orgchartjs/#color-coded)
 
 我们只需要把css的样式与数据源中的id字段或css类字段关联起来就好。
 
-- [我想构造一个混合布局的（水平方向 + 垂直方向）组织结构图](https://dabeng.github.io/orgchartjs/vertical-level.html)
+- [我想构造一个混合布局的（水平方向 + 垂直方向）组织结构图](https://dabeng.github.io/orgchartjs/#vertical-level)
 
 这个特性的灵感来源于这两个话题的讨论--[Aligning Children Vertical](https://github.com/dabeng/OrgChart/issues/46), [Hybrid(horizontal + vertical) OrgChart](https://github.com/dabeng/OrgChart/issues/61)。感谢[mfahadi](https://github.com/mfahadi)和[Destructrix](https://github.com/Destructrix)建设性的讨论:blush:尤其感谢[tedliang](https://github.com/tedliang)提供了非常棒的混合布局的解决方案。
 
 与 `compact` 同时配置时，`verticalLevel` 从指定层级开始决定布局方式。方向、层级限制和拖放仍按照真实的父子关系处理。
 
-- [我想在组织结构图初始化时，就默认折叠掉若干节点（不限时这些节点的子节点）](https://dabeng.github.io/orgchartjs/default-collapsed.html)
+- [我想在组织结构图初始化时，就默认折叠掉若干节点（不限时这些节点的子节点）](https://dabeng.github.io/orgchartjs/#default-collapsed)
 
 这个好办。在数据源中，给父节点追加`'collapsed': true`，给子节点追加`'className': 'slide-up'`。
 
-- [基于初始的数据源和options实例化组织结构图之后，如果我还想变更某些option或者改动原始的数据源，然后让组织结构图基于这些变更刷新](https://dabeng.github.io/orgchartjs/reload-data.html)
+- [基于初始的数据源和options实例化组织结构图之后，如果我还想变更某些option或者改动原始的数据源，然后让组织结构图基于这些变更刷新](https://dabeng.github.io/orgchartjs/#reload-data)
 
 我们暴露了init()方法帮你完成上述任务，把新的option传到init()方法里就好了。
 
-- [我想自己定制节点的内部结构，而非只是”名字和职位“的简单构成](https://dabeng.github.io/orgchartjs/custom-template.html)
+- [我想自己定制节点的内部结构，而非只是”名字和职位“的简单构成](https://dabeng.github.io/orgchartjs/#custom-template)
 
 没问题，我们推荐使用ES6的模版字符串。
 
-- [我想将节点安置在特定的层级. 咋做 ?](https://dabeng.github.io/orgchartjs/level-offset.html)
+- [我想将节点安置在特定的层级. 咋做 ?](https://dabeng.github.io/orgchartjs/#level-offset)
 
 ![level-offset](http://dabeng.github.io/OrgChart/img/level-offset.png)
 
 你需要的是一个复合的解决方案： **levelOffset data prop** + callback createNode() + CSS custom properties(variables)
 
-- [我想构造一个组织结构图，每个节点宽度都可以不同的](https://dabeng.github.io/orgchartjs/nodes-of-different-widths.html)
+- [我想构造一个组织结构图，每个节点宽度都可以不同的](https://dabeng.github.io/orgchartjs/#nodes-of-different-widths)
 
 ![nodes-of-different-widths](http://dabeng.github.io/OrgChart/img/nodes-of-different-widths.png)
 
-- [我想在混合布局中实现拖/放功能](https://dabeng.github.io/orgchartjs/drag-drop-hybrid-chart.html)
+- [我想在混合布局中实现拖/放功能](https://dabeng.github.io/orgchartjs/#drag-drop-hybrid-chart)
 
-- [我想指定从某一分支开始，其下所有子节点都以垂直样式显示](https://dabeng.github.io/orgchartjs/data-prop-hybrid.html)
+- [我想指定从某一分支开始，其下所有子节点都以垂直样式显示](https://dabeng.github.io/orgchartjs/#data-prop-hybrid)
 
 ![data-prop-hybrid](http://dabeng.github.io/OrgChart/img/data-prop-hybrid.png)
 
 **hybrid data property** 就派上用场了. 在数据源的某个节点中提供"hybrid"属性，那么它的所有后代节点都会垂直布局.
 
-- [我想用Font Awesome图标代替内置的图标](https://dabeng.github.io/orgchartjs/custom-icons.html)
+- [我想用Font Awesome图标代替内置的图标](https://dabeng.github.io/orgchartjs/#custom-icons)
 
-- [子节点众多的时候，我想以一种压缩起来的展示方式尽可能节省空间](https://dabeng.github.io/orgchartjs/data-prop-compact.html)
+- [子节点众多的时候，我想以一种压缩起来的展示方式尽可能节省空间](https://dabeng.github.io/orgchartjs/#data-prop-compact)
 
 ![data-prop-compact](http://dabeng.github.io/OrgChart/img/data-prop-compact.png)
 
@@ -157,7 +172,7 @@ const chart = new OrgChart(document.querySelector('#chart-container'), {
 
 家谱分组数据中的每个成员都使用配置的 `nodeId`，层级与 JSON、UL 数据一样从第 1 层起算。紧凑家谱的子节点按家庭分组排列成网格。拖放和编辑只修改选中成员及其后代，不会误移动整个家庭；家谱修改可能重建节点元素。`getHierarchy()` 会保留家谱分组数组，关联节点查询包含同一图表父级下的全部成员。
 
-- [我想构造族谱，家谱，宗谱的关系图](https://dabeng.github.io/orgchartjs/family-tree.html)
+- [我想构造族谱，家谱，宗谱的关系图](https://dabeng.github.io/orgchartjs/#family-tree)
 
 ![family-tree](http://dabeng.github.io/OrgChart/img/family-tree.png)
 
@@ -199,15 +214,15 @@ var datascource = [
 ];
 ```
 
-- [使用平面记录构建相同的家谱](https://dabeng.github.io/orgchartjs/family-tree-with-flat-datasource.html)
+- [使用平面记录构建相同的家谱](https://dabeng.github.io/orgchartjs/#family-tree-with-flat-datasource)
 
 此示例在每条平面记录中增加 `family_id` 来标识配偶组，`parent_id` 指向承接该组的父辈成员记录。同组成员使用相同的 `parent_id`，根组设为 `null`。页面在创建 OrgChart 前，将这些记录转换为已有的家谱分组数据源。转换仅在 demo 中实现：`family_id` 不是组件的内置数据属性或选项，仅靠 `parent_id` 无法表达配偶关系。
 
-- [我想往族谱里追加一些自定义的标识](https://dabeng.github.io/orgchartjs/familytree-custom-properties.html)
+- [我想往族谱里追加一些自定义的标识](https://dabeng.github.io/orgchartjs/#familytree-custom-properties)
 
 ![familytree-custom-properties](http://dabeng.github.io/OrgChart/img/familytree-custom-properties.png)
 
-- [我想通过小地图导航组织结构图](https://dabeng.github.io/orgchartjs/minimap.html)
+- [我想通过小地图导航组织结构图](https://dabeng.github.io/orgchartjs/#minimap)
 
 ![minimap](http://dabeng.github.io/OrgChart/img/minimap.png)
 
@@ -215,12 +230,7 @@ var datascource = [
 
 ### 本地运行orgchart
 
-- 必须安装node.js v6+，因为我们的单元测试是基于jsdom v11。
-- 必须安装现代浏览器（忽略IE浏览器）。因为orgchart插件几乎所有的行为和特性都是基于HTML5和CSS3环境下开发与测试的。
-- 运行命令 `npm install`来安装必要的依赖。
-- 运行命令`npm test`来跑所有的测试（单元测试，集成测试，端到端测试，以及视觉回归测试）
-- 运行命令`npm run build`来生成生产版本的js,css文件。
-- 运行命令`npm start`来启动本地web server，在这个地址http://localhost:3000 上查看满足不同场景需求的Demo。
+环境要求和本地启动步骤见[开发](#开发)。
 
 ### 展开折叠回归测试
 
