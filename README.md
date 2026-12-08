@@ -6,29 +6,7 @@
 
 orgchartjs is the vanilla JavaScript version of OrgChart 8.0.0, which is written in TypeScript. It uses the same DOM implementation, CSS, options, methods and English demos. Neither TypeScript nor jQuery is required.
 
-**Other versions:** [Web Components](https://dabeng.github.io/webcomponents-orgchart/) · [Vue.js](https://dabeng.github.io/vue-orgchart/) · [Angular](https://dabeng.github.io/angular-orgchart/) · [React](https://dabeng.github.io/react-orgchart/) · [OrgChart (TypeScript)](https://github.com/dabeng/OrgChart)
-
-## Contents
-
-- [Foreword](#foreword)
-- [Features](#features)
-- [Installation](#installation)
-  - [Development](#development)
-  - [Publishing](#publishing)
-- [Demos on GitHub Pages](#demos-on-github-pages)
-  - [Online demos](#online-demos)
-  - [Run demos locally](#how-to-start-up-demos-locally)
-  - [Expand/collapse regression tests](#expandcollapse-regression-tests)
-  - [Family tree regression tests](#family-tree-regression-tests)
-- [Usage](#usage)
-  - [Instantiation](#instantiation-statement)
-  - [Datasource structure](#structure-of-datasource)
-  - [Data props](#data-props)
-  - [Options](#options)
-  - [Methods](#methods)
-  - [Events](#events)
-  - [Tips](#tips)
-- [Browser Compatibility](#browser-compatibility)
+**Other versions:** [Vanilla TypeScript](https://github.com/dabeng/OrgChart) · [Web Components](https://dabeng.github.io/webcomponents-orgchart/) · [Vue.js](https://dabeng.github.io/vue-orgchart/) · [Angular](https://dabeng.github.io/angular-orgchart/) · [React](https://dabeng.github.io/react-orgchart/)
 
 ## Foreword
 First of all, thanks a lot for [wesnolte](https://github.com/wesnolte)'s great work:blush: -- [jOrgChart](https://github.com/wesnolte/jOrgChart). The thought that using nested tables to build out the tree-like organization chart is amazing. This idea is more simple and direct than its counterparts based on svg
