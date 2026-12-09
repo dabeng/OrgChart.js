@@ -1,6 +1,6 @@
 ![OrgChart](./cover.jpg)
 
-# orgchartjs
+# orgchartjs [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](./LICENSE) [![npm version](https://img.shields.io/npm/v/@dabeng/orgchartjs)](https://www.npmjs.com/package/@dabeng/orgchartjs)
 
 [简体中文](./README.zh-cn.md) | [繁體中文](./README.zh-tw.md)
 
