@@ -6,7 +6,7 @@
 
 orgchartjs is the vanilla JavaScript version of OrgChart 8.0.0, which is written in TypeScript. It uses the same DOM implementation, CSS, options, methods and English demos. Neither TypeScript nor jQuery is required.
 
-**Other versions:** [Vanilla TypeScript](https://github.com/dabeng/OrgChart) · [Web Components](https://dabeng.github.io/webcomponents-orgchart/) · [Vue.js](https://dabeng.github.io/vue-orgchart/) · [Angular](https://dabeng.github.io/angular-orgchart/) · [React](https://dabeng.github.io/react-orgchart/)
+**Other versions:** [Vanilla TypeScript](https://github.com/dabeng/OrgChart) · [Web Components](https://github.com/dabeng/webcomponents-orgchart) · [Vue.js](https://github.com/dabeng/vue-orgchart) · [Angular](https://github.com/dabeng/angular-orgchart) · [React](https://github.com/dabeng/react-orgchart)
 
 ## Foreword
 First of all, thanks a lot for [wesnolte](https://github.com/wesnolte)'s great work:blush: -- [jOrgChart](https://github.com/wesnolte/jOrgChart). The thought that using nested tables to build out the tree-like organization chart is amazing. This idea is more simple and direct than its counterparts based on svg
